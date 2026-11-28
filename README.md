@@ -87,7 +87,7 @@ The FXP talks to NexusPay over **JSON APIs** (FXP API, Callback API, Operations 
 
 | pacs.008 field | Must match | Reject code |
 |---|---|---|
-| `AgrdRate/PreAgrdXchgRate` | The quote's exchange rate (exactly 8 decimals) | `AM09` |
+| `AgrdRate/PreAgrdXchgRate` | The quote's exchange rate, exactly 8 decimals (more decimals pass the XSD but get `admi.002 FF02`) | `AM09` |
 | `AgrdRate/QtId` | A live quote in the quote store (not expired) | `FF02` / `DS04` |
 | `AgrdRate/FXAgt/FinInstnId` | The quote's FXP institution (`fxpFinInstId`) | `AGNT` |
 | `IntrmyAgt1` / `IntrmyAgt1Acct` | Source SAP and the FXP's account there (from the quote) | `RC11` |
