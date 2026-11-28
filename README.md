@@ -1,2 +1,185 @@
-# fxp
-FXP is FX Provider, a direct participant in NSO Scheme,  Submits competing rates per corridor, with tiers and PSP) specific improvements. Receives EUR in the source country and pays out SGD in the destination country. Carries short lived FX risk and exposure to its SAPs.
+# FX Provider (FXP)
+
+**FX Provider, a direct participant in the NexusPay Scheme.** Submits competing rates per corridor, with tiers and PSP-specific improvements. Receives EUR in the source country and pays out SGD in the destination country. Carries short-lived FX risk and exposure to its SAPs.
+
+> Supplies the exchange rate for each payment: publishes competitive rates to NexusPay, honours accepted quotes and funds the destination leg from its own liquidity.
+
+Part of the **NexusPay** proof of concept: a multilateral instant cross-border payment scheme that implements the BIS Innovation Hub **Project Nexus** specification on **Hyperledger Fabric**. Each participant in a Nexus payment is a separate repository.
+
+**Status:** specification, ready for implementation · **Owner:** NexusPay Technical Operator · **Contact:** teamnexuspay@gmail.com
+
+---
+
+## 1. Where this repo fits
+
+| Repo | Participant |
+|---|---|
+| `nexuspay-network` (repo 1, link to be added) | NexusPay gateway, Fabric network and chaincode |
+| [`source-psp`](https://github.com/teamnexuspay/source-psp) | Source PSP |
+| [`source-ips-operator`](https://github.com/teamnexuspay/source-ips-operator) | Source IPS Operator |
+| [`fxp`](https://github.com/teamnexuspay/fxp) | FX Provider (FXP) **← this repo** |
+| [`source-sap`](https://github.com/teamnexuspay/source-sap) | Source SAP |
+| [`destination-ips-operator`](https://github.com/teamnexuspay/destination-ips-operator) | Destination IPS Operator |
+| [`destination-sap`](https://github.com/teamnexuspay/destination-sap) | Destination SAP |
+| [`destination-psp`](https://github.com/teamnexuspay/destination-psp) | Destination PSP |
+
+**The 13-step payment** (2024 worked example in the spec: EUR → SGD, €100 debited, rate 1.3774, S$135 credited). NexusPay holds no funds: it coordinates two domestic instant payments (steps 3 and 11), and the chaincode confirms within 60 seconds or reverses.
+
+```mermaid
+sequenceDiagram
+    participant SP as Source PSP
+    participant SI as Source IPS
+    participant SS as Source SAP (FXP's EUR a/c)
+    participant N as NexusPay gateways (Fabric)
+    participant FX as FXP
+    participant DI as Destination IPS
+    participant DS as Destination SAP (FXP's SGD a/c)
+    participant DP as Destination PSP
+    Note over SP,DP: Before step 1: reference data, quotes, acmt.023/acmt.024 proxy resolution, Sender confirms
+    SP->>SP: 1. Debit Sender €100 (keeps €1.50 fee)
+    SP->>SI: 2. pacs.008
+    SI->>SS: 3. Settle €98.50: Source PSP → FXP's EUR account
+    SI->>N: 4. Forward pacs.008 to the Source Gateway
+    N->>N: 5. Look up quote, apply 1.3774 → S$135.67, transform agents
+    N->>DI: 6. Forward pacs.008 to the Destination IPS
+    DI->>DS: 7. Send to the Destination SAP for review
+    DS-->>DI: 8. FXP has the funds: approve payout
+    DI->>DP: 9. pacs.008 for acceptance
+    DP-->>DI: 10. Accept
+    DI->>DP: 11. Settle S$135.67: FXP's SGD account → Destination PSP
+    DP->>DP: 12. Deduct S$0.67 fee, credit Recipient S$135
+    DP-->>SP: 13. pacs.002 back via Destination IPS → NexusPay → Source IPS; Sender told
+    N-->>FX: Payment notification (callback)
+```
+
+## 2. Role
+
+The FX Provider converts the Source Currency into the Destination Currency (EUR → SGD in the spec's example). Rates from several FXPs **compete** for each corridor. It **publishes rates** to NexusPay, which turns them into quotes for Source PSPs. When a payment uses its quote, the FXP is paid in the source currency into its account at the **Source SAP** and pays out in the destination currency from its account at the **Destination SAP**.
+
+**How it connects:** **directly** to the NexusPay gateway (FXP API, FXP Operations API) and hosts the **FXP Callback API**. It holds accounts at `source-sap` and `destination-sap`.
+
+## 3. Responsibilities
+
+1. Publish and update rates per currency pair (`POST /rates`), within the allowed validity window.
+2. Maintain tier-based rate improvements for larger amounts.
+3. Maintain FXP–PSP relationships (which PSPs may see its rates, preferential pricing).
+4. Honour every quote that a PSP accepted before expiry; never withdraw a rate after it is quoted.
+5. Manage liquidity at both SAPs: watch balances, top up the Destination SAP account, sweep the Source SAP account.
+6. Receive payment notifications (callback) for each completed payment that used its rate.
+7. Use the Operations API: transaction report, transaction summary, Track and Trace, Service Desk.
+8. Reconcile notifications and reports against SAP account movements.
+9. Manage its risk: short-lived **FX risk** between quoting and settlement, and **exposure to its SAPs** (funds held at the Source SAP, prefunding at the Destination SAP).
+
+## 4. Interfaces
+
+| Direction | Interface | Purpose |
+|---|---|---|
+| Calls NexusPay | FXP API: rates, tier improvements, PSP relationships, completed payments query | Publish and maintain pricing |
+| Hosts | FXP Callback API: payment notifications | Told when a payment using its rate completes |
+| Calls NexusPay | FXP Operations API: transaction report, summary, Track and Trace, Service Desk | Reporting and support |
+| With SAPs | Account statements / balance notifications from `source-sap` and `destination-sap` | Liquidity management |
+
+## 5. Data contract
+
+Source of truth: **Nexus Message Specifications** (`2026-10-29-Nexus-Message-Specifications-final.xlsx`, Nexus Message Guidelines, all messages in draft), extracted to [`contracts/`](contracts/): `CONTRACTS.md` (required fields and reject rules per message) and one CSV per message and direction. The guidelines govern **IPSO ↔ Nexus** messages; for this PoC every IPSO also applies them to its own PSPs and SAPs, so all repos share one data model. Status legend (CPMI): **M** mandatory · **RC** recommended · **C** conditional · **O** optional · **N** must not be present (rejected).
+
+The FXP talks to NexusPay over **JSON APIs** (FXP API, Callback API, Operations API), not ISO 20022, so it has no sheet of its own. Its data still has to line up with the `pacs.008` fields Nexus checks against the stored quote:
+
+| pacs.008 field | Must match | Reject code |
+|---|---|---|
+| `AgrdRate/PreAgrdXchgRate` | The quote's exchange rate (exactly 8 decimals) | `AM09` |
+| `AgrdRate/QtId` | A live quote in the quote store (not expired) | `FF02` / `DS04` |
+| `AgrdRate/FXAgt/FinInstnId` | The quote's FXP institution (`fxpFinInstId`) | `AGNT` |
+| `IntrmyAgt1` / `IntrmyAgt1Acct` | Source SAP and the FXP's account there (from the quote) | `RC11` |
+| `IntrmyAgt2` / `IntrmyAgt2Acct` | Destination SAP and the FXP's account there (from the quote) | `RC11` |
+| `IntrBkSttlmAmt` / currencies | The quote's source amount and currency pair | `AM09` / `CURR` |
+
+So the FXP's published rates, SAP accounts and institution IDs are **reference data with contractual weight**: if they are wrong, payments using its quotes are rejected. The daily `camt.054` and the FXP Operations API transaction report carry the same UETRs for reconciliation.
+
+**Schemas:** none sent by the FXP (JSON APIs). The `AgrdRate`, `FXAgt`, `IntrmyAgt1/2` and `IntrmyAgt1/2Acct` fields it must match are in [`pacs.008.001.13_Nexus_inbound.xsd`](contracts/xsd/pacs.008.001.13_Nexus_inbound.xsd); see the [sample](contracts/samples/pacs.008.001.13_inbound.xml) for FXP account IDs at both SAPs.
+
+**Rules from the XSDs that matter here:**
+
+- **Rounding:** Nexus computes the destination amount as source amount × rate with **ROUND_HALF_UP** (€98.50 × 1.37740000 = S$135.67); use the same rule when pricing and reconciling.
+- **Quote expiry:** a `pacs.008` that arrives after the quote expired is rejected (`DS04`); a payment with a quote must carry exactly the quote's rate, FX agent, SAPs and FXP accounts (`AM09`, `AGNT`, `RC11`).
+- **Reconciliation keys:** the daily `camt.054` and every `pacs.008` carry the UETR and the original Message ID (`…NXPS081…`).
+
+## 6. Flows to implement
+
+1. **Rate publishing:** scheduled rate push + on-demand updates; expire stale rates.
+2. **Quote lifecycle:** quote issued by NexusPay from its rate → accepted by PSP → payment settled → callback.
+3. **Liquidity:** threshold alerts, top-up and sweep instructions to SAPs.
+4. **Reconciliation:** daily match of callbacks + transaction report vs SAP statements.
+
+## 7. Data it owns
+
+- Rate book per corridor with validity timestamps (UTC).
+- Tier tables and PSP relationship lists.
+- Positions and balances at each SAP.
+- Received payment notifications keyed by UETR and quote ID.
+
+## 8. Errors, exceptions and timeouts
+
+- Destination SAP balance too low → payment cannot settle: alert before it happens; rates for that corridor can be withdrawn for future quotes only.
+- Duplicate callback → idempotent by UETR.
+- Rate update rejected (validation, scope) → keep last valid rate, alert.
+
+## 9. On NexusPay (Hyperledger Fabric)
+
+- The FXP is a **Fabric organisation**; its published rates are written to the ledger by chaincode, so quotes and the rate used in `pacs.008` can be verified by every party.
+- The chaincode checks the `pacs.008` agreed rate against the stored quote before the payment proceeds.
+- Callbacks are emitted from chaincode events once the payment reaches `ACCC`.
+
+## Shared rules (apply to every repo)
+
+| Rule | Requirement |
+|---|---|
+| Message standard | ISO 20022 2025 release: `pacs.008.001.13`, `pacs.002.001.15`, `acmt.023.001.04`, `acmt.024.001.04`, `pacs.028.001.06`, `camt.054.001.13`, `camt.056.001.11`, `camt.029.001.13`, `admi.002.001.01`, `admi.004.001.02` (`pacs.004.001.14` defined for future use only). Validate against the Nexus inbound/outbound XSDs. |
+| Message ID | 35 characters: `YYYYMMDD` + `N` + `X` + type (`PS08`, `PS02`, `PS28`, `AC23`, `AC24`, `CA54`, `CA56`, `CA29`) + purpose digit (`1` default / proxy, `2` account verification) + 8-char sender sequence + 11-char sender ID (BIC-11 or Nexus-assigned) + `X`; date today or yesterday (UTC); unique per sender. |
+| Payment ID | Every payment carries a **UETR** (UUID v4, RFC 4122), unchanged end to end and repeated in every `pacs.002` and any return. |
+| Time | **UTC** in all messages, logs and APIs, millisecond precision `YYYY-MM-DDThh:mm:ss.sssZ`; numeric offsets are rejected. |
+| Codes | ISO 20022 External Code Set only, in `<Cd>` (status, reason, proxy type, purpose). `<Prtry>` is rejected. |
+| One payment per message | `NbOfTxs` = 1; `ChrgBr` = `DEBT`; two `ChrgsInf` lines (Source PSP fee, Destination PSP fee). |
+| Character set | Restricted Latin set (CPMI). Identifiers must not start/end with `/` or contain `//`. |
+| Timing | The NexusPay chaincode enforces a **60-second** end-to-end window for a payment. Every hop must respond well inside it. |
+| Fees | Fully transparent: debit amount, effective FX rate, Destination PSP deducted fee (computed in advance) and credit amount are known before the Sender confirms. |
+| Security (direct connections) | mTLS with OAuth2 client credentials bound to the certificate, per-API scopes, RFC 9421 message signatures (`rsa-pss-sha512`), `Content-Digest: sha-512`. On NexusPay the client certificate maps to a Fabric MSP identity. |
+| Async semantics | `202 Accepted` means "received for processing", never "payment succeeded". The business answer arrives later as its own message. An XSD failure is refused with **HTTP 400**. |
+| Personal data | Keep it out of logs and reports; operations APIs never return personal data. |
+
+## 10. Suggested repository layout
+
+```text
+fxp/
+├── pricing/        # rate engine, tiers, PSP relationships
+├── gateway-client/ # FXP API + Operations API client (mTLS, OAuth2, RFC 9421)
+├── callback/       # hosted payment-notification endpoint
+├── liquidity/      # SAP balances, thresholds, top-up/sweep
+├── recon/          # reconciliation jobs
+├── test/
+└── docs/
+```
+
+Language is not fixed yet (Go or Node.js/TypeScript both fit Fabric well). Keep ISO 20022 handling behind one `iso20022/` module so XSD validation and message building are shared and testable.
+
+## 11. Milestones
+
+1. Rate engine with demo corridors.
+2. Publish rates and tiers to a mock gateway.
+3. Callback endpoint + reconciliation.
+4. Liquidity monitor with both SAPs.
+5. Operations API reports.
+
+## 12. Acceptance criteria (definition of done)
+
+- Rates appear as quotes for an allowed PSP and disappear when expired.
+- Every completed payment produces exactly one reconciled callback.
+- Liquidity alerts fire before the Destination SAP balance can block a payment.
+
+## 13. References
+
+- NexusPay: Overview and Technical Specification (project document): https://claude.ai/artifact/K7BPGGMjGQBtAJqWFsUkBd
+- Spec sections 11.3 (FX provision), 11.10 (Nexus FXP APIs), 11.11 (FXP Callback API), 11.12 (FXP Operations API)
+- Nexus Payments Docs: https://docs.nexusglobalpayments.org
+- Message guidelines and XSDs: https://docs.nexusglobalpayments.org/messaging-and-translation/message-guidelines-excel
+- Data contract extract: [`contracts/CONTRACTS.md`](contracts/CONTRACTS.md), from `2026-10-29-Nexus-Message-Specifications-final.xlsx`
