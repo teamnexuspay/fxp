@@ -96,7 +96,7 @@ The FXP talks to NexusPay over **JSON APIs** (FXP API, Callback API, Operations 
 
 So the FXP's published rates, SAP accounts and institution IDs are **reference data with contractual weight**: if they are wrong, payments using its quotes are rejected. The daily `camt.054` and the FXP Operations API transaction report carry the same UETRs for reconciliation.
 
-**Schemas:** none sent by the FXP (JSON APIs). The `AgrdRate`, `FXAgt`, `IntrmyAgt1/2` and `IntrmyAgt1/2Acct` fields it must match are in [`pacs.008.001.13_Nexus_inbound.xsd`](contracts/src/main/resources/nexus/xsd/pacs.008.001.13_Nexus_inbound.xsd); see the [sample](contracts/src/test/resources/samples/pacs.008.001.13_inbound.xml) for FXP account IDs at both SAPs.
+**Schemas:** none sent by the FXP (JSON APIs). The `AgrdRate`, `FXAgt`, `IntrmyAgt1/2` and `IntrmyAgt1/2Acct` fields it must match are in [`pacs.008.001.13_Nexus_inbound.xsd`](contracts/xsd/pacs.008.001.13_Nexus_inbound.xsd); see the [sample](contracts/samples/pacs.008.001.13_inbound.xml) for FXP account IDs at both SAPs.
 
 **Rules from the XSDs that matter here:**
 
@@ -156,35 +156,35 @@ Java 25 service; a direct Fabric participant. Its traffic is mostly JSON (rates,
 | Language | **Java 25** (LTS); records, sealed types and virtual threads are fine to use. |
 | Build | **Gradle 9.4** through the wrapper (`./gradlew`), Kotlin DSL, versions in `gradle/libs.versions.toml`. No Maven. |
 | Framework | **Spring Boot 4.1** (Spring Framework 7): web, validation, actuator, security. |
-| ISO 20022 | **`nexuspay-contracts`**, the `contracts/` module (see below): Java classes generated from the 17 Nexus XSDs with JAXB 4, plus XSD validation and the Nexus rules. |
+| ISO 20022 | The `iso20022` package in the service (see below): Java classes generated from the 17 Nexus XSDs in `contracts/xsd` with JAXB 4, plus XSD validation and the Nexus rules. |
 | Calls to NexusPay | Spring `RestClient` over **mTLS** (Spring Boot SSL bundles), OAuth2 client credentials (`spring-boot-starter-oauth2-client`), RFC 9421 signatures (`rsa-pss-sha512`) and `Content-Digest: sha-512` written with the JDK's `java.security`. |
 | Fabric | Hyperledger **Fabric Gateway client for Java** `org.hyperledger.fabric:fabric-gateway` 1.7.x, with an explicit gRPC transport (`io.grpc:grpc-netty-shaded`), which recent releases require. Used with this organisation's MSP identity for ledger reads such as Track and Trace and quotes. Fabric CA issues the identities. |
 | Rates | `BigDecimal` throughout; rates are rounded to 8 decimals where they are made and checked with `ExchangeRates.isValidRate` before publishing. |
 | Data | PostgreSQL 18 with Flyway migrations. |
-| Tests | JUnit 5, Testcontainers (PostgreSQL), and contract tests that replay the samples in `contracts/src/test/resources/samples`. |
+| Tests | JUnit 5, Testcontainers (PostgreSQL), and contract tests that replay `contracts/samples`. |
 | Local run | Docker Compose (`compose.yaml`). |
 
 **Layout**
 
 ```text
 fxp/
-├── settings.gradle.kts        # include("contracts", "service")
-├── build.gradle.kts           # Java 25 toolchain for every subproject
+├── settings.gradle.kts        # include("service")
+├── build.gradle.kts           # plugin versions and group; no code
 ├── gradle/libs.versions.toml  # one place for versions
 ├── gradlew, gradlew.bat, gradle/wrapper/
 ├── compose.yaml               # PostgreSQL 18 (started by bootRun)
 ├── .gitignore, .gitattributes
-├── contracts/                 # Gradle module: nexuspay-contracts library
-│   ├── build.gradle.kts
-│   ├── src/main/java/com/nexuspay/contracts/   # IsoXml, XsdValidator, MessageIds, ExchangeRates, ...
-│   ├── src/main/resources/nexus/xsd/          # the 17 Nexus XSDs
-│   ├── src/test/java/...
-│   └── src/test/resources/samples/            # one valid sample per XSD
+├── contracts/                 # contract files only (no code)
+│   ├── xsd/                   # the 17 Nexus XSDs
+│   ├── samples/               # one valid sample message per XSD
+│   ├── CONTRACTS.md, csv/, nexus_message_spec.json   # rules from the Nexus Message Specifications
+│   └── tools/                 # Python: validate.py, gen_samples.py (no JDK needed)
 ├── service/                   # Spring Boot 4 application
 │   ├── build.gradle.kts
 │   ├── src/main/java/com/nexuspay/fxp/
 │   │   ├── FxpApplication.java
-│   │   ├── config/         # XsdValidator bean (shared contract)
+│   │   ├── iso20022/       # Nexus ISO 20022 code (same in every repo): XsdValidator, IsoXml, MessageIds, ExchangeRates, ...
+│   │   ├── config/         # XsdValidator bean
 │   │   ├── nexus/          # GET /api/nexus/messages: wiring check
 │   │   ├── pricing/        # rate engine, tiers, PSP relationships
 │   │   ├── gatewayclient/  # FXP API + Operations API client (mTLS, OAuth2, RFC 9421)
@@ -194,29 +194,27 @@ fxp/
 │   ├── src/main/resources/
 │   │   ├── application.yaml
 │   │   └── db/migration/V1__message_log.sql   # audit log of every ISO 20022 message
-│   └── src/test/java/...       # contract test over the samples + full start with Testcontainers
-├── docs/
-│   └── contracts/             # CONTRACTS.md, per-message CSVs, spec extract (JSON)
-└── tools/                     # Python: validate.py, gen_samples.py (no JDK needed)
+│   └── src/test/java/...       # iso20022 tests over contracts/samples + full start with Testcontainers
+└── docs/
 ```
 
 **Build and run**
 
 ```bash
-./gradlew build              # both modules: JAXB classes, compile, all tests (Docker needed)
+./gradlew build              # generates the classes from contracts/xsd, compiles, runs all tests (Docker needed)
 ./gradlew :service:bootRun   # starts PostgreSQL (compose.yaml) and the service on http://localhost:8083
 curl localhost:8083/api/nexus/messages   # the 17 Nexus profiles, proves the wiring
 ```
 
-**The contracts module.** `contracts/` is an ordinary Gradle module of this build, next to `service/`, and builds a jar named `nexuspay-contracts`. The service depends on it with `implementation(project(":contracts"))`. The XSDs are its resources and the samples its test resources, so the jar carries the XSDs and needs no file paths. It gives you:
+**Contract files and code.** `contracts/` holds only the contract files. The code that uses them is the `iso20022` package inside the service; the build generates Java classes from `contracts/xsd` and copies the XSDs into the jar. The package gives you:
 
-- generated classes per XSD, e.g. `com.nexuspay.contracts.iso.pacs008.inbound.Document`, read and written with `IsoXml.read` / `IsoXml.write` (both validate against the XSD);
+- generated classes per XSD, e.g. `iso20022.pacs008.inbound.Document`, read and written with `IsoXml.read` / `IsoXml.write` (both validate against the XSD);
 - `XsdValidator`: picks the XSD from the message namespace and direction (an invalid inbound message means HTTP 400);
 - `MessageIds`, `VerificationIds`, `Uetrs`, `NexusTime`: the 35-character IDs, UUID v4 and UTC millisecond timestamps;
 - `ExchangeRates`: exactly 8 decimals for `PreAgrdXchgRate`, and destination amount rounded half-up (EUR 98.50 × 1.37740000 = SGD 135.67);
 - `PaymentStatus`: the pacs.002 statuses and how Nexus forwards them (ACWP becomes ACCC; PDNG is not forwarded).
 
-The same module is in every participant repo. When the shared rules change, update all of them together, or later publish it once (for example to GitHub Packages) and depend on the published version.
+The `contracts/` folder and the `iso20022` package are the same in every participant repo (only the package prefix differs). When the shared rules change, update all of them together.
 
 ## 11. Milestones
 
@@ -238,4 +236,4 @@ The same module is in every participant repo. When the shared rules change, upda
 - Spec sections 11.3 (FX provision), 11.10 (Nexus FXP APIs), 11.11 (FXP Callback API), 11.12 (FXP Operations API)
 - Nexus Payments Docs: https://docs.nexusglobalpayments.org
 - Message guidelines and XSDs: https://docs.nexusglobalpayments.org/messaging-and-translation/message-guidelines-excel
-- Data contract extract: [`docs/contracts/CONTRACTS.md`](docs/contracts/CONTRACTS.md), from `2026-10-29-Nexus-Message-Specifications-final.xlsx`
+- Data contract extract: [`contracts/CONTRACTS.md`](contracts/CONTRACTS.md), from `2026-10-29-Nexus-Message-Specifications-final.xlsx`
