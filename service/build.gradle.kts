@@ -10,7 +10,7 @@ java {
 // ISO 20022: Java classes are generated from the Nexus XSDs in contracts/xsd, one package per XSD
 // (the inbound and outbound profiles of a message share a namespace), e.g.
 // pacs.008.001.13_Nexus_inbound.xsd -> com.nexuspay.fxp.iso20022.pacs008.inbound
-val xjc: Configuration by configurations.creating
+val xjc = configurations.create("xjc")
 val contractsDir = rootProject.layout.projectDirectory.dir("contracts")
 val xsdDir = contractsDir.dir("xsd")
 val generatedDir = layout.buildDirectory.dir("generated/sources/xjc/java/main")
@@ -32,7 +32,7 @@ val xjcTasks = xsdFiles.map { xsd ->
         doFirst { generatedDir.get().asFile.mkdirs() }
     }
 }
-val generateJaxb by tasks.registering {
+val generateJaxb = tasks.register("generateJaxb") {
     group = "build"
     description = "Generates JAXB classes for all Nexus XSDs"
     dependsOn(xjcTasks)
@@ -46,6 +46,8 @@ tasks.processResources {
 }
 
 dependencies {
+    xjc(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
+    xjc(libs.jaxb.runtime)
     implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
     testImplementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
     developmentOnly(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
