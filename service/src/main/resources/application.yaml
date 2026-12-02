@@ -1,4 +1,7 @@
 spring:
+  profiles:
+    group:
+      test: mock
   application:
     name: fxp
   # In-memory database in every mode (local, mock, demo). The password only satisfies H2; nothing is stored on disk.
