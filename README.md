@@ -111,6 +111,16 @@ So the FXP's published rates, SAP accounts and institution IDs are **reference d
 3. **Liquidity:** threshold alerts, top-up and sweep instructions to SAPs.
 4. **Reconciliation:** daily match of callbacks + transaction report vs SAP statements.
 
+### Implemented in the prototype
+
+| Flow | Where | How to try it |
+|---|---|---|
+| Rate publishing | `pricing.publish.RatePublisher` posts each corridor of the rate book (seeded provider `FXP_PROVIDER_BIC`, default `ATLSGB2LXXX`) to NexusPay `POST /v1/rates`, 8 decimals, on a schedule (`RATE_PUBLISH_INTERVAL`, default 1 min) when `NEXUS_URL` is set | `curl -X POST -H 'X-Test-Mode: true' localhost:8083/api/rates/publish` (stubbed: nothing sent); with `NEXUS_URL` set, `-H 'X-Demo-Mode: true'` sends them for real |
+| Payment notifications | `callback.PaymentNotificationController` on `POST /v1/nexus/payment-notifications`: checks `Content-Digest` and the RFC 9421 HMAC signature (`FXP_CALLBACK_KEY_ID`, `FXP_CALLBACK_SECRET`, the same values as `callbackKeyId` / the secret env in the hub's participant config), refuses extra fields, keeps one per UETR | `GET localhost:8083/api/payment-notifications` |
+| Quotes stand-in | `GET /v1/quotes` (`pricing.controller.QuoteController`): answers like NexusPay's Quotes API from the seeded providers, for demos without the hub. Quotes are NexusPay's job; switch it off with `FXP_QUOTES_STAND_IN=false` | as NexusPay's `/v1/quotes` |
+
+Modes follow the same headers as the other services: `X-Test-Mode: true` stubs NexusPay inside fxp, `X-Demo-Mode: true` makes real calls marked as demo, no header is live. Everything runs on the in-memory H2 database; its console is off unless `H2_CONSOLE=true` (local only).
+
 ## 7. Data it owns
 
 - Rate book per corridor with validity timestamps (UTC).

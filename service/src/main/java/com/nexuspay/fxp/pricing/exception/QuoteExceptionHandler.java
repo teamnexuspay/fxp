@@ -9,7 +9,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-@RestControllerAdvice
+/** Errors of the quotes stand-in only (its catch-all must not swallow other controllers' errors). */
+@RestControllerAdvice(basePackages = "com.nexuspay.fxp.pricing.controller")
 public class QuoteExceptionHandler {
 
     @ExceptionHandler(QuoteException.class)
