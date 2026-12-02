@@ -14,12 +14,15 @@
         spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
         spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
         spring-boot-starter-data-jdbc = { module = "org.springframework.boot:spring-boot-starter-data-jdbc" }
+        spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
         spring-boot-starter-flyway = { module = "org.springframework.boot:spring-boot-starter-flyway" }
         spring-boot-docker-compose = { module = "org.springframework.boot:spring-boot-docker-compose" }
         spring-boot-testcontainers = { module = "org.springframework.boot:spring-boot-testcontainers" }
+        spring-boot-test-starter = { module = "org.springframework.boot:spring-boot-starter-test" }
         spring-boot-starter-webmvc-test = { module = "org.springframework.boot:spring-boot-starter-webmvc-test" }
         flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql" }
         postgresql = { module = "org.postgresql:postgresql" }
+        h2 = { module = "com.h2database:h2" }
         testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql" }
         testcontainers-junit-jupiter = { module = "org.testcontainers:testcontainers-junit-jupiter" }
         junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
