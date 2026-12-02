@@ -72,6 +72,10 @@ fxp:
   nexus:
     # NexusPay hub base URL. Unset: rates are never sent (X-Test-Mode still stubs them).
     url: ${NEXUS_URL:}
+    # The real hub identifies the FXP by its client certificate: name a Spring SSL bundle to use mutual TLS, e.g.
+    # NEXUS_SSL_BUNDLE=nexuspay with SPRING_SSL_BUNDLE_PEM_NEXUSPAY_KEYSTORE_CERTIFICATE, ..._KEYSTORE_PRIVATE_KEY and
+    # ..._TRUSTSTORE_CERTIFICATE pointing at the mounted certificate, key and hub CA (see the commented bundle below).
+    ssl-bundle: ${NEXUS_SSL_BUNDLE:}
     timeout: ${NEXUS_TIMEOUT:PT5S}
     # Mode of the scheduled publishing: DEMO (calls marked X-Demo-Mode) or LIVE.
     scheduled-mode: ${NEXUS_MODE:DEMO}
@@ -79,7 +83,8 @@ fxp:
     publish-interval: ${RATE_PUBLISH_INTERVAL:PT1M}
     publish-initial-delay: ${RATE_PUBLISH_INITIAL_DELAY:PT10S}
   callback:
-    # NexusPay signs callbacks with HMAC-SHA256 (RFC 9421); the same key id and secret are in its participant config.
+    # NexusPay signs callbacks with HMAC-SHA256 (RFC 9421); the same key id and secret are in its participant config
+    # (callbackKeyId / the env named by callbackSecretEnv; the hub's gateway.example.json uses nexus-fxp-2026-11).
     key-id: ${FXP_CALLBACK_KEY_ID:fxp-key-1}
     secret: ${FXP_CALLBACK_SECRET:}
   # GET /v1/quotes: a stand-in for NexusPay's Quotes API, for demos without the hub. Quotes are NexusPay's job;
