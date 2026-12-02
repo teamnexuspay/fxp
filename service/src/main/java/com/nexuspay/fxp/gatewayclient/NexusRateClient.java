@@ -7,12 +7,17 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.function.Supplier;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.ssl.SslBundles;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
- * Calls NexusPay's FXP API: {@code POST /v1/rates} (spec 11.10). Plain HTTP for the prototype; a real hub identifies
- * the FXP by its client certificate, so pointing this at one needs mTLS (an SSL bundle on the HttpClient).
+ * Calls NexusPay's FXP API: {@code POST /v1/rates} (spec 11.10). Plain HTTP by default; the real hub identifies the FXP
+ * by its client certificate, so against it set {@code fxp.nexus.ssl-bundle} (NEXUS_SSL_BUNDLE) to a Spring SSL bundle
+ * holding the FXP's certificate, key and the hub's CA: calls then use mutual TLS.
  */
 @Component
 public class NexusRateClient {
@@ -26,10 +31,27 @@ public class NexusRateClient {
     private final Duration timeout;
     private final HttpClient http;
 
-    public NexusRateClient(@Value("${fxp.nexus.url:}") String baseUrl, @Value("${fxp.nexus.timeout:PT5S}") Duration timeout) {
+    @Autowired
+    public NexusRateClient(@Value("${fxp.nexus.url:}") String baseUrl, @Value("${fxp.nexus.timeout:PT5S}") Duration timeout,
+                           @Value("${fxp.nexus.ssl-bundle:}") String sslBundle, ObjectProvider<SslBundles> sslBundles) {
+        this(baseUrl, timeout, sslBundle, sslBundles::getObject);
+    }
+
+    /** Plain HTTP (tests and a hub without mTLS). */
+    public NexusRateClient(String baseUrl, Duration timeout) {
+        this(baseUrl, timeout, null, () -> {
+            throw new IllegalStateException("no SSL bundles");
+        });
+    }
+
+    public NexusRateClient(String baseUrl, Duration timeout, String sslBundle, Supplier<SslBundles> sslBundles) {
         this.baseUrl = baseUrl == null ? "" : baseUrl.trim().replaceAll("/+$", "");
         this.timeout = timeout;
-        this.http = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(timeout).build();
+        HttpClient.Builder b = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(timeout);
+        if (sslBundle != null && !sslBundle.isBlank()) {
+            b.sslContext(sslBundles.get().getBundle(sslBundle.trim()).createSslContext());
+        }
+        this.http = b.build();
     }
 
     public boolean configured() {
