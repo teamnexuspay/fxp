@@ -6,7 +6,10 @@ metadata:
   labels:
     app: fxp-backend
 spec:
-  replicas: 2
+  # One replica: the prototype keeps rates, notifications and quotes in memory.
+  replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: fxp-backend
@@ -25,23 +28,45 @@ spec:
           env:
             - name: PORT
               value: "8080"
+            # In-memory H2 (the demo profile), like the other prototype services: no database secret.
             - name: SPRING_PROFILES_ACTIVE
-              value: prod
-            - name: SPRING_DATASOURCE_URL
+              value: demo
+            # NexusPay hub, e.g. https://<hub-host>:8443. Empty: no rates are sent (X-Test-Mode still stubs them).
+            - name: NEXUS_URL
+              value: ""
+            # Mode of the scheduled rate publishing: DEMO (calls marked X-Demo-Mode) or LIVE.
+            - name: NEXUS_MODE
+              value: DEMO
+            - name: RATE_PUBLISH_INTERVAL
+              value: PT1M
+            # Which seeded rate book to publish (ATLSGB2LXXX, BORLGB2LXXX or COBLGB2LXXX).
+            - name: FXP_PROVIDER_BIC
+              value: ATLSGB2LXXX
+            # GET /v1/quotes stand-in for NexusPay's Quotes API; set to "false" once source-psp gets quotes from the hub.
+            - name: FXP_QUOTES_STAND_IN
+              value: "true"
+            # Mutual TLS to the hub: set to "nexuspay" once the fxp-nexuspay-certs secret exists (mounted below).
+            - name: NEXUS_SSL_BUNDLE
+              value: ""
+            - name: SPRING_SSL_BUNDLE_PEM_NEXUSPAY_KEYSTORE_CERTIFICATE
+              value: file:/etc/nexuspay/certs/client.crt
+            - name: SPRING_SSL_BUNDLE_PEM_NEXUSPAY_KEYSTORE_PRIVATE_KEY
+              value: file:/etc/nexuspay/certs/client.key
+            - name: SPRING_SSL_BUNDLE_PEM_NEXUSPAY_TRUSTSTORE_CERTIFICATE
+              value: file:/etc/nexuspay/certs/nexuspay-ca.crt
+            # Payment notifications from the hub: key id and secret must equal its callbackKeyId and FXP_CALLBACK_SECRET.
+            - name: FXP_CALLBACK_KEY_ID
+              value: nexus-fxp-2026-11
+            - name: FXP_CALLBACK_SECRET
               valueFrom:
                 secretKeyRef:
                   name: fxp-secrets
-                  key: db-url
-            - name: SPRING_DATASOURCE_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: fxp-secrets
-                  key: db-username
-            - name: SPRING_DATASOURCE_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: fxp-secrets
-                  key: db-password
+                  key: callback-secret
+                  optional: true
+          volumeMounts:
+            - name: nexuspay-certs
+              mountPath: /etc/nexuspay/certs
+              readOnly: true
           readinessProbe:
             httpGet:
               path: /actuator/health/readiness
@@ -61,3 +86,10 @@ spec:
             limits:
               cpu: 500m
               memory: 1Gi
+      volumes:
+        # client.crt, client.key and nexuspay-ca.crt, e.g.
+        # kubectl -n fxp create secret generic fxp-nexuspay-certs --from-file=client.crt --from-file=client.key --from-file=nexuspay-ca.crt
+        - name: nexuspay-certs
+          secret:
+            secretName: fxp-nexuspay-certs
+            optional: true
