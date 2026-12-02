@@ -1,17 +1,37 @@
 spring:
   application:
     name: fxp
-  # Local default matches compose.yaml (and `bootRun` supplies it through Docker Compose support).
-  # In the cloud set DB_URL, DB_USERNAME and DB_PASSWORD (the password from a secret).
+  # In-memory database in every mode (local, mock, demo). The password only satisfies H2; nothing is stored on disk.
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5435/fxp}
-    username: ${DB_USERNAME:nexuspay}
-    password: ${DB_PASSWORD:nexuspay}
+    url: ${DB_URL:jdbc:h2:mem:fxp;DB_CLOSE_DELAY=-1;MODE=PostgreSQL}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:in-memory-only}
+    driver-class-name: ${DB_DRIVER:org.h2.Driver}
+  # Flyway owns message_log (V1); the pricing tables come from the JPA entities. Both start empty with the in-memory DB.
+  # Before pointing DB_URL at PostgreSQL, add Flyway migrations for the pricing tables and set ddl-auto to validate.
   flyway:
     locations: classpath:db/migration
+  h2:
+    console:
+      # Off by default. H2_CONSOLE=true opens it on this machine only (never web-allow-others: it would let anyone
+      # who reaches the pod run SQL).
+      enabled: ${H2_CONSOLE:false}
+      path: /h2-console
+      settings:
+        web-allow-others: false
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:create-drop}
+    properties:
+      hibernate:
+        format_sql: true
   threads:
     virtual:
       enabled: true
+  # Every mode uses the in-memory database: don't start compose.yaml's PostgreSQL on bootRun.
+  docker:
+    compose:
+      enabled: false
 
 server:
   # PORT is set by platforms such as Cloud Run; 8083 otherwise.
@@ -45,6 +65,27 @@ springdoc:
     urls-primary-name: "fxp (contract)"
     tags-sorter: alpha
     try-it-out-enabled: true
+
+fxp:
+  # Which seeded FX provider this service is (PricingDataInitializer seeds three).
+  provider-bic: ${FXP_PROVIDER_BIC:ATLSGB2LXXX}
+  nexus:
+    # NexusPay hub base URL. Unset: rates are never sent (X-Test-Mode still stubs them).
+    url: ${NEXUS_URL:}
+    timeout: ${NEXUS_TIMEOUT:PT5S}
+    # Mode of the scheduled publishing: DEMO (calls marked X-Demo-Mode) or LIVE.
+    scheduled-mode: ${NEXUS_MODE:DEMO}
+  rates:
+    publish-interval: ${RATE_PUBLISH_INTERVAL:PT1M}
+    publish-initial-delay: ${RATE_PUBLISH_INITIAL_DELAY:PT10S}
+  callback:
+    # NexusPay signs callbacks with HMAC-SHA256 (RFC 9421); the same key id and secret are in its participant config.
+    key-id: ${FXP_CALLBACK_KEY_ID:fxp-key-1}
+    secret: ${FXP_CALLBACK_SECRET:}
+  # GET /v1/quotes: a stand-in for NexusPay's Quotes API, for demos without the hub. Quotes are NexusPay's job;
+  # turn this off (FXP_QUOTES_STAND_IN=false) once source-psp gets its quotes from the hub.
+  quotes-stand-in:
+    enabled: ${FXP_QUOTES_STAND_IN:true}
 
 # Direct participant: mTLS to the NexusPay gateway and Fabric identity. Fill in per environment;
 # in the cloud, mount the certificate and key from a secret (e.g. at /etc/nexuspay/certs) and point these at it.

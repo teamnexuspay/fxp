@@ -1,28 +1,34 @@
 package com.nexuspay.fxp;
 
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.context.TestConfiguration;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Import;
-import org.testcontainers.postgresql.PostgreSQLContainer;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** Starts the whole service against a throwaway PostgreSQL (needs Docker). */
+import com.nexuspay.fxp.pricing.controller.QuoteController;
+import com.nexuspay.fxp.pricing.publish.RateBook;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.ApplicationContext;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+/** Starts the whole service on the in-memory database, as every mode runs. */
 @SpringBootTest
-@Import(FxpApplicationTests.Postgres.class)
 class FxpApplicationTests {
 
-    @TestConfiguration(proxyBeanMethods = false)
-    static class Postgres {
-        @Bean
-        @ServiceConnection
-        PostgreSQLContainer postgres() {
-            return new PostgreSQLContainer("postgres:18");
-        }
-    }
+    @Autowired
+    ApplicationContext context;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    @Autowired
+    RateBook book;
 
     @Test
-    void contextLoads() {
+    void startsWithMigrationsSeedAndStandIn() {
+        // Flyway's V1 ran (message_log exists) and the JPA tables were seeded.
+        assertEquals(0, jdbc.queryForObject("select count(*) from message_log", Integer.class));
+        assertEquals(1, context.getBeanNamesForType(QuoteController.class).length);
+        // The rate book of the configured provider (ATLSGB2LXXX): the 5 seeded corridors.
+        assertEquals(5, book.lines().size());
     }
 }

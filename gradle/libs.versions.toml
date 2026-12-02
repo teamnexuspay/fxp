@@ -1,25 +1,28 @@
         # One place for versions. Libraries without a version are managed by the Spring Boot BOM.
         [versions]
-        spring-boot = "4.1.1"
+        spring-boot = "4.2.0"
         springdoc = "3.1.1"
         jaxb-xjc = "4.0.9"
-fabric-gateway = "1.7.1"
-grpc = "1.85.1"
+        fabric-gateway = "1.7.1"
+        grpc = "1.85.1"
 
         [libraries]
         jaxb-api = { module = "jakarta.xml.bind:jakarta.xml.bind-api" }
-jaxb-runtime = { module = "org.glassfish.jaxb:jaxb-runtime" }
-jaxb-xjc = { module = "org.glassfish.jaxb:jaxb-xjc", version.ref = "jaxb-xjc" }
+        jaxb-runtime = { module = "org.glassfish.jaxb:jaxb-runtime" }
+        jaxb-xjc = { module = "org.glassfish.jaxb:jaxb-xjc", version.ref = "jaxb-xjc" }
         spring-boot-starter-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
         spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
         spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
         spring-boot-starter-data-jdbc = { module = "org.springframework.boot:spring-boot-starter-data-jdbc" }
+        spring-boot-starter-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
         spring-boot-starter-flyway = { module = "org.springframework.boot:spring-boot-starter-flyway" }
         spring-boot-docker-compose = { module = "org.springframework.boot:spring-boot-docker-compose" }
         spring-boot-testcontainers = { module = "org.springframework.boot:spring-boot-testcontainers" }
+        spring-boot-test-starter = { module = "org.springframework.boot:spring-boot-starter-test" }
         spring-boot-starter-webmvc-test = { module = "org.springframework.boot:spring-boot-starter-webmvc-test" }
         flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql" }
         postgresql = { module = "org.postgresql:postgresql" }
+        h2 = { module = "com.h2database:h2" }
         testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql" }
         testcontainers-junit-jupiter = { module = "org.testcontainers:testcontainers-junit-jupiter" }
         junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
