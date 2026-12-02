@@ -5,9 +5,13 @@ env:
     AWS_REGION: ap-southeast-2
     ECR_REGISTRY: 135002446852.dkr.ecr.ap-southeast-2.amazonaws.com
     BACKEND_REPO: nexuspay/fxp-backend
-    UI_REPO: nexuspay/fxp-ui
 
 phases:
+  install:
+    runtime-versions:
+      java: corretto25
+      python: 3.12
+
   pre_build:
     commands:
       - echo Logging in to Amazon ECR...
@@ -17,22 +21,19 @@ phases:
 
   build:
     commands:
+      - echo Building and testing FXP...
+      - ./buildAndRun.sh --build-only
       - echo Building backend image...
       - docker build -t "$ECR_REGISTRY/$BACKEND_REPO:$IMAGE_TAG" .
-      - echo Building UI image...
-      - docker build -t "$ECR_REGISTRY/$UI_REPO:$IMAGE_TAG" ./ui
 
   post_build:
     commands:
       - echo Pushing backend image...
       - docker push "$ECR_REGISTRY/$BACKEND_REPO:$IMAGE_TAG"
-      - echo Pushing UI image...
-      - docker push "$ECR_REGISTRY/$UI_REPO:$IMAGE_TAG"
       - echo Writing image definitions...
-      - printf '[{"name":"fxp-backend","imageUri":"%s"},{"name":"fxp-ui","imageUri":"%s"}]' "$ECR_REGISTRY/$BACKEND_REPO:$IMAGE_TAG" "$ECR_REGISTRY/$UI_REPO:$IMAGE_TAG" > imagedefinitions.json
+      - printf '[{"name":"fxp-backend","imageUri":"%s"}]' "$ECR_REGISTRY/$BACKEND_REPO:$IMAGE_TAG" > imagedefinitions.json
       - echo Updating Kubernetes manifests...
       - sed -i "s|BACKEND_IMAGE|$ECR_REGISTRY/$BACKEND_REPO:$IMAGE_TAG|g" k8s/fxp/deployment.yaml
-      - sed -i "s|UI_IMAGE|$ECR_REGISTRY/$UI_REPO:$IMAGE_TAG|g" k8s/fxp/ui-deployment.yaml
 
 artifacts:
   files:

@@ -1,5 +1,5 @@
-# Local PostgreSQL. `./gradlew :service:bootRun` starts it automatically
-# (Spring Boot Docker Compose support); or run `docker compose up -d` yourself.
+# Optional PostgreSQL for local production-profile testing.
+# Default local/mock/demo profiles use in-memory H2 and do not start Compose.
 services:
   postgres:
     image: postgres:18

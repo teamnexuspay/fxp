@@ -28,5 +28,6 @@ COPY --from=build /extracted/application/ ./
 USER app
 # Use most of the container's memory for the heap.
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75"
+ENV SPRING_PROFILES_ACTIVE=prod
 EXPOSE 8083
 ENTRYPOINT ["java", "-jar", "application.jar"]
