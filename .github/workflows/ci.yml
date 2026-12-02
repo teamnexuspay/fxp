@@ -66,6 +66,11 @@ jobs:
           echo "Swagger UI is reachable"
           curl --fail --silent --show-error http://127.0.0.1:8083/v3/api-docs >/dev/null
           echo "Generated OpenAPI document is reachable"
+          curl --fail --silent --show-error http://127.0.0.1:8083/openapi.yaml | grep -q 'title: fxp'
+          curl --fail --silent --show-error http://127.0.0.1:8083/nexuspay-fxp-api.yaml | grep -q 'NexusPay FXP API'
+          echo "Both API contracts are served"
+          curl --fail --silent --show-error http://127.0.0.1:8083/v1/connectivity/heartbeat | grep -q '"UP"'
+          echo "Heartbeat answers"
           curl --fail --silent --show-error http://127.0.0.1:8083/api/nexus/messages | grep -q 'pacs.008'
           echo "Nexus message profiles load"
           # Mock mode: the rate book is published to a stubbed NexusPay, nothing leaves the runner.

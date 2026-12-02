@@ -47,9 +47,10 @@ class OpenApiContractTest {
         Map<String, Object> doc = load("openapi.yaml");
         assertEquals("3.1.0", doc.get("openapi"));
         Map<String, Object> paths = map(doc, "paths");
-        assertTrue(paths.containsKey(CALLBACK));
-        assertTrue(paths.containsKey("/v1/connectivity/heartbeat"));
-        assertFalse(paths.containsKey("/v1/quotes"), "quotes are NexusPay's, made from the rates fxp publishes");
+        for (String p : List.of(CALLBACK, "/api/payment-notifications", "/api/rates/publish", "/v1/connectivity/heartbeat")) {
+            assertTrue(paths.containsKey(p), p);
+        }
+        assertFalse(paths.containsKey("/v1/quotes"), "the quotes stand-in is not fxp's contract: quotes are NexusPay's");
     }
 
     @Test
