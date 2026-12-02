@@ -10,6 +10,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -34,6 +35,7 @@ public class CallbackVerifier {
     private final byte[] secret;
     private final Clock clock;
 
+    @Autowired
     public CallbackVerifier(@Value("${fxp.callback.key-id:fxp-key-1}") String keyId,
                             @Value("${fxp.callback.secret:}") String secret) {
         this(keyId, secret, Clock.systemUTC());
