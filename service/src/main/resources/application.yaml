@@ -28,6 +28,10 @@ spring:
   threads:
     virtual:
       enabled: true
+  # Every mode uses the in-memory database: don't start compose.yaml's PostgreSQL on bootRun.
+  docker:
+    compose:
+      enabled: false
 
 server:
   # PORT is set by platforms such as Cloud Run; 8083 otherwise.
