@@ -1,0 +1,324 @@
+# What fxp hosts (contract with samples). OpenApiContractTest checks the callback sample's signature.
+openapi: 3.1.0
+info:
+  title: fxp
+  version: 0.1.0
+  description: |-
+    FX Provider (FXP) for NexusPay, the BIS Project Nexus prototype (spec 11.10, 11.11).
+
+    fxp **publishes rates** to NexusPay; NexusPay turns them into quotes for Source PSPs. fxp therefore does **not** host a quotes API: `GET /v1/quotes` belongs to NexusPay. What it calls on NexusPay is described in the second Swagger entry, *NexusPay FXP API (called by fxp)*.
+
+    This file describes what fxp **hosts**: the payment-notification callback NexusPay sends when a payment using its rate completes, the endpoint that publishes its rate book to NexusPay now, and a heartbeat. (`GET /v1/quotes` in the generated docs is a switchable stand-in for NexusPay's Quotes API, for demos without the hub; it is not part of fxp's contract.)
+
+    **Modes** (every profile `local`, `mock`, `demo` uses an in-memory database)
+
+    | Mode | How it is marked | What fxp does |
+    |---|---|---|
+    | Mock | `X-Test-Mode: true` on the request that starts it (e.g. the FXP console) | Stubs NexusPay inside fxp: nothing is sent, the stubbed answers are the samples in the NexusPay FXP API file. |
+    | Demo | `X-Demo-Mode: true` | Real calls to NexusPay, marked `X-Demo-Mode: true`; data kept in an in-memory demo store. |
+    | Live | no header | Real calls, live store. |
+
+    NexusPay's callbacks never carry `X-Test-Mode`; one that does is refused with 400 `TE004`.
+
+    Other security (mTLS, OAuth) is out of scope for the prototype; the callback signature is kept because it is how the FXP knows a notification really came from NexusPay.
+servers:
+- url: http://localhost:8083
+  description: Local (bootRun)
+tags:
+- name: Callback API (from NexusPay)
+- name: Rates (to NexusPay)
+- name: Connectivity
+paths:
+  /v1/nexus/payment-notifications:
+    post:
+      tags:
+      - Callback API (from NexusPay)
+      operationId: paymentCompleted
+      summary: A payment using this FXP's rate completed
+      description: |-
+        Sent by NexusPay once the destination leg is ACCC (spec 11.11). The body is exactly the fields below, no others.
+
+        **Verify before trusting it:**
+        1. `Content-Digest` equals `sha-512=:<base64 SHA-512 of the raw body>:`.
+        2. `Signature-Input` is `sig1=(...)` with `alg="hmac-sha256"`, `tag="nexus-v1"`, a `keyid` you know, and `expires` not passed (created + 300 s).
+        3. Rebuild the RFC 9421 signature base (one line each: `"@method": POST`, `"@authority": <host[:port]>`, `"@path"`, `"@query": ?<query>`, `"content-type"`, `"content-digest"`, `"@signature-params": <Signature-Input without sig1=>`, joined by `\n`), HMAC-SHA256 it with the secret for that `keyid`, and compare with `Signature` (`sig1=:<base64>:`) in constant time.
+
+        The sample's headers are computed with key `fxp-key-1`, secret `s3cret` and authority `localhost:8083` (the `x-signature-example` below), so you can test your verifier against it. NexusPay reads the secret from the environment variable named by `callbackSecretEnv` in its participant config (`FXP_CALLBACK_SECRET` in `gateway.example.json`); fxp reads the same secret from `FXP_CALLBACK_SECRET` and the key id from `FXP_CALLBACK_KEY_ID`.
+
+        Idempotent by `uetr`: a repeat is acknowledged and ignored. 2xx means received; NexusPay retries on 5xx and network errors, and stops on 4xx.
+      x-signature-example:
+        keyId: fxp-key-1
+        secret: s3cret
+        authority: localhost:8083
+        signatureBase: |-
+          "@method": POST
+          "@authority": localhost:8083
+          "@path": /v1/nexus/payment-notifications
+          "@query": ?
+          "content-type": application/json
+          "content-digest": sha-512=:AcojQm0WsWHgbY1twbjegv2odMHeSPKB3+AFcuzHl3s0871bI32Fh+3OFSFvLhLoal3AnrMUiD/ETUJU6/Jk3w==:
+          "@signature-params": ("@method" "@authority" "@path" "@query" "content-type" "content-digest");created=1795858205;expires=1795858505;keyid="fxp-key-1";alg="hmac-sha256";tag="nexus-v1"
+        rawBody: '{"eventType":"PAYMENT_COMPLETED","eventTime":"2026-11-28T09:30:05.000Z","uetr":"3f2b1c9e-7a4d-4e8b-9c1a-5d6e7f8a9b0c","completedAt":"2026-11-28T09:30:05.000Z","source":{"currency":"EUR","amount":"98.50","pspId":"SRCPDEFFXXX"},"destination":{"currency":"SGD","amount":"135.67","pspId":"DSTPSGSGXXX"},"exchangeRate":"1.37740000","fxpRateId":"58497aec-d8c9-47d4-98ce-c26c3b1bc89e"}'
+      parameters:
+      - name: Content-Digest
+        in: header
+        required: true
+        schema:
+          type: string
+        example: 'sha-512=:AcojQm0WsWHgbY1twbjegv2odMHeSPKB3+AFcuzHl3s0871bI32Fh+3OFSFvLhLoal3AnrMUiD/ETUJU6/Jk3w==:'
+      - name: Signature-Input
+        in: header
+        required: true
+        schema:
+          type: string
+        example: sig1=("@method" "@authority" "@path" "@query" "content-type" "content-digest");created=1795858205;expires=1795858505;keyid="fxp-key-1";alg="hmac-sha256";tag="nexus-v1"
+      - name: Signature
+        in: header
+        required: true
+        schema:
+          type: string
+        example: 'sig1=:B1lUy7tOnM+lgtD3Y6JiC1q1KydPRw6MxCgLwX9Resw=:'
+      - $ref: '#/components/parameters/TestMode'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentCompleted'
+            examples:
+              completed:
+                summary: EUR 98.50 to SGD 135.67 at 1.37740000
+                value:
+                  eventType: PAYMENT_COMPLETED
+                  eventTime: '2026-11-28T09:30:05.000Z'
+                  uetr: 3f2b1c9e-7a4d-4e8b-9c1a-5d6e7f8a9b0c
+                  completedAt: '2026-11-28T09:30:05.000Z'
+                  source:
+                    currency: EUR
+                    amount: '98.50'
+                    pspId: SRCPDEFFXXX
+                  destination:
+                    currency: SGD
+                    amount: '135.67'
+                    pspId: DSTPSGSGXXX
+                  exchangeRate: '1.37740000'
+                  fxpRateId: 58497aec-d8c9-47d4-98ce-c26c3b1bc89e
+      responses:
+        '204':
+          description: Received (or a repeat of one already received).
+        '400':
+          description: Body is not a valid PaymentCompleted, or X-Test-Mode was sent.
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE001
+                name: INVALID_REQUEST
+                description: unknown field "fee"
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Digest, signature, key or expiry check failed. NexusPay does not retry.
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE003
+                name: INVALID_SIGNATURE
+                description: signature does not verify
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/payment-notifications:
+    get:
+      tags:
+      - Callback API (from NexusPay)
+      operationId: receivedNotifications
+      summary: Notifications received so far
+      description: 'For reconciliation and the demo: one entry per UETR, oldest first. `demo` is true when NexusPay marked the call `X-Demo-Mode`.'
+      responses:
+        '200':
+          description: Received notifications.
+          content:
+            application/json:
+              example:
+              - notification:
+                  eventType: PAYMENT_COMPLETED
+                  eventTime: '2026-11-28T09:30:05.000Z'
+                  uetr: 3f2b1c9e-7a4d-4e8b-9c1a-5d6e7f8a9b0c
+                  completedAt: '2026-11-28T09:30:05.000Z'
+                  source:
+                    currency: EUR
+                    amount: '98.50'
+                    pspId: SRCPDEFFXXX
+                  destination:
+                    currency: SGD
+                    amount: '135.67'
+                    pspId: DSTPSGSGXXX
+                  exchangeRate: '1.37740000'
+                  fxpRateId: 58497aec-d8c9-47d4-98ce-c26c3b1bc89e
+                demo: false
+                receivedAt: '2026-11-28T09:30:05.120Z'
+  /api/rates/publish:
+    post:
+      tags:
+      - Rates (to NexusPay)
+      operationId: publishRates
+      summary: Publish the rate book to NexusPay now
+      description: |-
+        Posts every corridor of the rate book (the seeded provider `FXP_PROVIDER_BIC`) to NexusPay `POST /v1/rates`, with exactly 8 decimals. The same runs on a schedule (`RATE_PUBLISH_INTERVAL`, default 1 minute) when `NEXUS_URL` is set.
+
+        `X-Test-Mode: true` stubs NexusPay (nothing is sent, works without `NEXUS_URL`); `X-Demo-Mode: true` sends real calls marked demo; no header sends live calls. A corridor NexusPay refuses is reported as FAILED and the last valid rate stays live on NexusPay; the others still go.
+      parameters:
+      - $ref: '#/components/parameters/TestModeCaller'
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: One result per corridor.
+          content:
+            application/json:
+              example:
+              - corridor: DE/EUR -> SG/SGD
+                rate: '1.37740000'
+                status: STUBBED
+                httpStatus: 200
+                nexusAnswer: '{"id":"0f6f2a1c-3b4d-4e5f-8a9b-0c1d2e3f4a5b","sourceCountry":"DE","sourceCurrency":"EUR","destinationCountry":"SG","destinationCurrency":"SGD","rate":"1.37740000","isExpired":false}'
+              - corridor: SG/SGD -> IN/INR
+                rate: '71.65102031'
+                status: FAILED
+                httpStatus: 400
+                nexusAnswer: '{"statusCode":"RJCT","reasonCode":"TE001","name":"INVALID_REQUEST","description":"invalid: no FXP account for SG/SGD"}'
+        '400':
+          description: Both mode headers at once.
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE001
+                name: INVALID_REQUEST
+                description: send X-Test-Mode or X-Demo-Mode, not both
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Demo or live without NEXUS_URL.
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE007
+                name: NOT_CONNECTED
+                description: 'fxp.nexus.url is not set; use X-Test-Mode: true to stub NexusPay'
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/connectivity/heartbeat:
+    get:
+      tags:
+      - Connectivity
+      operationId: heartbeat
+      summary: Is fxp up
+      responses:
+        '200':
+          description: Up.
+          content:
+            application/json:
+              example:
+                status: UP
+                participant: FXPRGB2LXXX
+                time: '2026-11-28T09:30:00.000Z'
+components:
+  parameters:
+    TestMode:
+      name: X-Test-Mode
+      in: header
+      required: false
+      schema:
+        type: boolean
+      description: Never sent by NexusPay; refused with 400 TE004 if present.
+    TestModeCaller:
+      name: X-Test-Mode
+      in: header
+      required: false
+      schema:
+        type: boolean
+      description: 'true: mock mode. fxp stubs NexusPay and sends nothing.'
+    DemoMode:
+      name: X-Demo-Mode
+      in: header
+      required: false
+      schema:
+        type: boolean
+      description: 'true: demo mode. Real calls to NexusPay, marked X-Demo-Mode.'
+  schemas:
+    Error:
+      type: object
+      required:
+      - statusCode
+      - reasonCode
+      - name
+      - description
+      properties:
+        statusCode:
+          type: string
+          enum:
+          - RJCT
+        reasonCode:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+    CallbackParty:
+      type: object
+      additionalProperties: false
+      required:
+      - currency
+      - amount
+      - pspId
+      properties:
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+        amount:
+          type: string
+          pattern: ^\d+(\.\d{1,2})?$
+        pspId:
+          type: string
+          description: PSP BIC
+    PaymentCompleted:
+      type: object
+      additionalProperties: false
+      required:
+      - eventType
+      - eventTime
+      - uetr
+      - completedAt
+      - source
+      - destination
+      - exchangeRate
+      properties:
+        eventType:
+          type: string
+          enum:
+          - PAYMENT_COMPLETED
+        eventTime:
+          type: string
+          format: date-time
+          examples:
+          - '2026-11-28T09:30:05.000Z'
+        uetr:
+          type: string
+          format: uuid
+        completedAt:
+          type: string
+          format: date-time
+          examples:
+          - '2026-11-28T09:30:05.000Z'
+        source:
+          $ref: '#/components/schemas/CallbackParty'
+        destination:
+          $ref: '#/components/schemas/CallbackParty'
+        exchangeRate:
+          type: string
+          pattern: ^\d+\.\d{8}$
+        fxpRateId:
+          type: string
+          description: The rate behind the quote (POST /v1/rates id), when known.

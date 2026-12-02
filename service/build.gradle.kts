@@ -61,13 +61,11 @@ dependencies {
     runtimeOnly(libs.jaxb.runtime)
     xjc(libs.jaxb.xjc)
 
-    xjc(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
-    xjc(libs.jaxb.runtime)
-
     implementation(libs.spring.boot.starter.webmvc)
     implementation(libs.spring.boot.starter.validation)
     implementation(libs.spring.boot.starter.actuator)
     implementation(libs.spring.boot.starter.data.jpa)
+    implementation(libs.spring.boot.starter.flyway)
     implementation(libs.springdoc.webmvc.ui)
     implementation(libs.h2)
     runtimeOnly(libs.postgresql)
@@ -99,6 +97,11 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.test {
     useJUnitPlatform()
+    // Full causes in the CI log (the SQL error behind a failed migration, for example).
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
     // Contract tests read the shared samples in contracts/samples.
     systemProperty("nexus.samples", rootProject.layout.projectDirectory.dir("contracts/samples").asFile.absolutePath)
 }

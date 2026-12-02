@@ -74,10 +74,22 @@ The FX Provider converts the Source Currency into the Destination Currency (EUR 
 
 | Direction | Interface | Purpose |
 |---|---|---|
-| Calls NexusPay | FXP API: rates, tier improvements, PSP relationships, completed payments query | Publish and maintain pricing |
-| Hosts | FXP Callback API: payment notifications | Told when a payment using its rate completes |
-| Calls NexusPay | FXP Operations API: transaction report, summary, Track and Trace, Service Desk | Reporting and support |
-| With SAPs | Account statements / balance notifications from `source-sap` and `destination-sap` | Liquidity management |
+| Calls NexusPay | FXP API: `POST/GET/DELETE /v1/rates`, `/v1/rates/count`, `/v1/tiers` (create, list, get, withdraw), `GET/PUT /v1/relationships/fxps/{fxpId}/psps/{pspId}` | Publish and maintain pricing |
+| Hosts | FXP Callback API: `POST /v1/nexus/payment-notifications` (`PAYMENT_COMPLETED`, HMAC-SHA256 signed per RFC 9421) | Told when a payment using its rate completes |
+| Calls NexusPay | FXP Operations API: `/v1/fxp-transaction-report`, `/v1/fxp-transaction-summary`, `/v1/fxp-track-and-trace/{uetr}`, Service Desk | Reporting and support |
+| With SAPs | `source-sap` / `destination-sap` account APIs: balances, statements, sweeps | Liquidity management |
+
+**Swagger** (`/swagger-ui.html`) has two contracts with samples: [`openapi.yaml`](service/src/main/resources/static/openapi.yaml), what fxp hosts (the callback, with a signed sample and how to verify it), and [`nexuspay-fxp-api.yaml`](service/src/main/resources/static/nexuspay-fxp-api.yaml), the NexusPay endpoints fxp calls, with real hub responses.
+
+**Quotes are NexusPay's, not fxp's.** fxp publishes rates; NexusPay applies tiers and PSP improvements and answers `GET /v1/quotes` to Source PSPs. fxp does not host a quotes endpoint.
+
+**Modes** (every profile `local`, `mock`, `demo` uses an in-memory database):
+
+| Mode | Marked by | fxp |
+|---|---|---|
+| Mock | `X-Test-Mode: true` | Stubs NexusPay itself with the samples in `nexuspay-fxp-api.yaml`; sends nothing. |
+| Demo | `X-Demo-Mode: true` | Real calls to NexusPay, marked `X-Demo-Mode: true`; in-memory demo store. |
+| Live | no header | Real calls, live store. |
 
 ## 5. Data contract
 
@@ -110,6 +122,16 @@ So the FXP's published rates, SAP accounts and institution IDs are **reference d
 2. **Quote lifecycle:** quote issued by NexusPay from its rate → accepted by PSP → payment settled → callback.
 3. **Liquidity:** threshold alerts, top-up and sweep instructions to SAPs.
 4. **Reconciliation:** daily match of callbacks + transaction report vs SAP statements.
+
+### Implemented in the prototype
+
+| Flow | Where | How to try it |
+|---|---|---|
+| Rate publishing | `pricing.publish.RatePublisher` posts each corridor of the rate book (seeded provider `FXP_PROVIDER_BIC`, default `ATLSGB2LXXX`) to NexusPay `POST /v1/rates`, 8 decimals, on a schedule (`RATE_PUBLISH_INTERVAL`, default 1 min) when `NEXUS_URL` is set | `curl -X POST -H 'X-Test-Mode: true' localhost:8083/api/rates/publish` (stubbed: nothing sent); with `NEXUS_URL` set, `-H 'X-Demo-Mode: true'` sends them for real |
+| Payment notifications | `callback.PaymentNotificationController` on `POST /v1/nexus/payment-notifications`: checks `Content-Digest` and the RFC 9421 HMAC signature (`FXP_CALLBACK_KEY_ID`, `FXP_CALLBACK_SECRET`, the same values as `callbackKeyId` / the secret env in the hub's participant config), refuses extra fields, keeps one per UETR | `GET localhost:8083/api/payment-notifications` |
+| Quotes stand-in | `GET /v1/quotes` (`pricing.controller.QuoteController`): answers like NexusPay's Quotes API from the seeded providers, for demos without the hub. Quotes are NexusPay's job; switch it off with `FXP_QUOTES_STAND_IN=false` | as NexusPay's `/v1/quotes` |
+
+Modes follow the same headers as the other services: `X-Test-Mode: true` stubs NexusPay inside fxp, `X-Demo-Mode: true` makes real calls marked as demo, no header is live. Everything runs on the in-memory H2 database; its console is off unless `H2_CONSOLE=true` (local only).
 
 ## 7. Data it owns
 
@@ -155,13 +177,13 @@ Java 25 service; a direct Fabric participant. Its traffic is mostly JSON (rates,
 |---|---|
 | Language | **Java 25** (LTS); records, sealed types and virtual threads are fine to use. |
 | Build | **Gradle 9.4** through the wrapper (`./gradlew`), Kotlin DSL, versions in `gradle/libs.versions.toml`. No Maven. |
-| Framework | **Spring Boot 4.1** (Spring Framework 7): web, validation, actuator, security. |
+| Framework | **Spring Boot 4** (Spring Framework 7): web, validation, actuator. |
 | ISO 20022 | The `iso20022` package in the service (see below): Java classes generated from the 17 Nexus XSDs in `contracts/xsd` with JAXB 4, plus XSD validation and the Nexus rules. |
-| Calls to NexusPay | Spring `RestClient` over **mTLS** (Spring Boot SSL bundles), OAuth2 client credentials (`spring-boot-starter-oauth2-client`), RFC 9421 signatures (`rsa-pss-sha512`) and `Content-Digest: sha-512` written with the JDK's `java.security`. |
+| Calls to NexusPay | JDK `HttpClient` or Spring `RestClient`. The hub identifies the FXP by its client certificate, so calls to a real hub need **mTLS** (Spring Boot SSL bundle); no OAuth or outgoing message signatures in the prototype. Incoming callbacks **are** verified (HMAC-SHA256, RFC 9421): that is how fxp knows a notification came from NexusPay. |
 | Fabric | Hyperledger **Fabric Gateway client for Java** `org.hyperledger.fabric:fabric-gateway` 1.7.x, with an explicit gRPC transport (`io.grpc:grpc-netty-shaded`), which recent releases require. Used with this organisation's MSP identity for ledger reads such as Track and Trace and quotes. Fabric CA issues the identities. |
 | Rates | `BigDecimal` throughout; rates are rounded to 8 decimals where they are made and checked with `ExchangeRates.isValidRate` before publishing. |
-| Data | PostgreSQL 18 with Flyway migrations. |
-| Tests | JUnit 5, Testcontainers (PostgreSQL), and contract tests that replay `contracts/samples`. |
+| Data | Flyway migrations. In-memory H2 in the `local`, `mock` and `demo` profiles; PostgreSQL 18 (`compose.yaml`) only for a later live deployment. |
+| Tests | JUnit 5, contract tests that replay `contracts/samples`, and `OpenApiContractTest` (both Swagger files parse and cover the flows; the callback sample's signature verifies). |
 | Local run | Docker Compose (`compose.yaml`). |
 
 **Layout**

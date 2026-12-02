@@ -1,0 +1,848 @@
+# Reference: NexusPay endpoints fxp calls. Samples are real hub responses (nexuspay-gateway e2e, phase-5-operations).
+openapi: 3.1.0
+info:
+  title: NexusPay FXP API (called by fxp)
+  version: 0.1.0
+  description: |-
+    Reference: the NexusPay hub endpoints fxp calls (nexuspay-gateway, spec 11.10 and the FXP Operations API). Every sample is a real response captured from the hub's end-to-end test.
+
+    The hub identifies the FXP by its client certificate (mTLS), so an FXP only ever sees and changes its own data; against the real hub fxp needs its certificate. Rates have **exactly 8 decimals**; a new rate for a corridor replaces the live one (the old one stays in the history), and a rate already used in a quote is still honoured.
+
+    In **mock** mode fxp does not call these: it answers with these samples itself.
+servers:
+- url: https://nexuspay-gateway:8443
+  description: NexusPay hub (mTLS)
+tags:
+- name: Rates
+- name: Tier improvements
+- name: PSP relationships
+- name: Operations
+paths:
+  /v1/rates:
+    post:
+      tags:
+      - Rates
+      operationId: publishRate
+      summary: Publish a rate for a corridor
+      description: Either the two intermediary-agent accounts (the FXP accounts at the Source and Destination SAPs; the hub derives the corridor)
+        or the corridor directly.
+      parameters:
+      - $ref: '#/components/parameters/DemoMode'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RateInput'
+            examples:
+              byAccounts:
+                summary: By SAP accounts
+                value:
+                  sourceIAAccount:
+                    addressTypeCode: ACCT
+                    fields:
+                      accountNumber: FXPEUR0001
+                  destinationIAAccount:
+                    addressTypeCode: ACCT
+                    fields:
+                      accountNumber: FXPSGD0001
+                  rate: '1.37740000'
+              byCorridor:
+                summary: By corridor
+                value:
+                  sourceCountry: DE
+                  sourceCurrency: EUR
+                  destinationCountry: SG
+                  destinationCurrency: SGD
+                  rate: '1.37740000'
+      responses:
+        '200':
+          description: The live rate.
+          content:
+            application/json:
+              example:
+                createdDateTime: '2026-11-28T09:30:01.000Z'
+                destinationCountry: SG
+                destinationCurrency: SGD
+                destinationIAAccount:
+                  addressTypeCode: ACCT
+                  fields:
+                    accountNumber: FXPSGD0001
+                destinationIps: DIPSSGSGXXX
+                expiryDateTime: null
+                fxpId: FXPRGB2LXXX
+                id: 58497aec-d8c9-47d4-98ce-c26c3b1bc89e
+                isExpired: false
+                rate: '1.37740000'
+                sourceCountry: DE
+                sourceCurrency: EUR
+                sourceIAAccount:
+                  addressTypeCode: ACCT
+                  fields:
+                    accountNumber: FXPEUR0001
+                sourceIps: SIPSDEFFXXX
+              schema:
+                $ref: '#/components/schemas/Rate'
+        '400':
+          description: Invalid (e.g. not 8 decimals).
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE001
+                name: INVALID_REQUEST
+                description: 'invalid: rate "1.3774" must have exactly 8 decimals'
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not an FXP, or another FXP's data.
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE002
+                name: FORBIDDEN
+                description: FXPMSP may not read OTHRGB2LXXX
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      tags:
+      - Rates
+      operationId: listRates
+      summary: This FXP's rates
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+        description: nextCursor from the previous page
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Page size
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: A page of rates.
+          content:
+            application/json:
+              example:
+                items:
+                - createdDateTime: '2026-11-28T09:30:01.000Z'
+                  destinationCountry: SG
+                  destinationCurrency: SGD
+                  destinationIAAccount:
+                    addressTypeCode: ACCT
+                    fields:
+                      accountNumber: FXPSGD0001
+                  destinationIps: DIPSSGSGXXX
+                  expiryDateTime: null
+                  fxpId: FXPRGB2LXXX
+                  id: 58497aec-d8c9-47d4-98ce-c26c3b1bc89e
+                  isExpired: false
+                  rate: '1.37740000'
+                  sourceCountry: DE
+                  sourceCurrency: EUR
+                  sourceIAAccount:
+                    addressTypeCode: ACCT
+                    fields:
+                      accountNumber: FXPEUR0001
+                  sourceIps: SIPSDEFFXXX
+                nextCursor: null
+  /v1/rates/count:
+    get:
+      tags:
+      - Rates
+      operationId: countRates
+      summary: Number of live rates
+      parameters:
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: Count.
+          content:
+            application/json:
+              example:
+                count: 1
+  /v1/rates/{id}:
+    delete:
+      tags:
+      - Rates
+      operationId: withdrawRate
+      summary: Withdraw a rate (no new quotes from it)
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 58497aec-d8c9-47d4-98ce-c26c3b1bc89e
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: Withdrawn; quotes already given stay valid until they expire.
+        '404':
+          description: Not found (or not this FXP's).
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE005
+                name: NOT_FOUND
+                description: no such rate
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/tiers:
+    post:
+      tags:
+      - Tier improvements
+      operationId: createTier
+      summary: Improve rates for amounts at or above a threshold
+      description: '`improvementBps` basis points better for source amounts ≥ `threshold`; survives rate replacement. Replaces a live tier with
+        the same currency and threshold.'
+      parameters:
+      - $ref: '#/components/parameters/DemoMode'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              sourceCurrency: EUR
+              threshold: '50'
+              improvementBps: 5
+      responses:
+        '200':
+          description: The tier.
+          content:
+            application/json:
+              example:
+                createdDateTime: '2026-11-28T09:30:01.000Z'
+                expiryDateTime: null
+                fxpId: FXPRGB2LXXX
+                improvementBps: 5
+                isExpired: false
+                sourceCurrency: EUR
+                threshold: '50'
+                tierId: 7cbe496d-7e25-4fdc-bde9-67ca12bec768
+              schema:
+                $ref: '#/components/schemas/Tier'
+        '403':
+          description: Not an FXP, or another FXP's data.
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE002
+                name: FORBIDDEN
+                description: FXPMSP may not read OTHRGB2LXXX
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      tags:
+      - Tier improvements
+      operationId: listTiers
+      summary: This FXP's tiers
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+        description: nextCursor from the previous page
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Page size
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: A page of tiers.
+          content:
+            application/json:
+              example:
+                items:
+                - createdDateTime: '2026-11-28T09:30:01.000Z'
+                  expiryDateTime: null
+                  fxpId: FXPRGB2LXXX
+                  improvementBps: 5
+                  isExpired: false
+                  sourceCurrency: EUR
+                  threshold: '50'
+                  tierId: 7cbe496d-7e25-4fdc-bde9-67ca12bec768
+                nextCursor: null
+  /v1/tiers/count:
+    get:
+      tags:
+      - Tier improvements
+      operationId: countTiers
+      summary: Number of live tiers
+      parameters:
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: Count.
+          content:
+            application/json:
+              example:
+                count: 1
+  /v1/tiers/{id}:
+    get:
+      tags:
+      - Tier improvements
+      operationId: getTier
+      summary: One tier
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: 7cbe496d-7e25-4fdc-bde9-67ca12bec768
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: The tier.
+          content:
+            application/json:
+              example:
+                createdDateTime: '2026-11-28T09:30:01.000Z'
+                expiryDateTime: null
+                fxpId: FXPRGB2LXXX
+                improvementBps: 5
+                isExpired: false
+                sourceCurrency: EUR
+                threshold: '50'
+                tierId: 7cbe496d-7e25-4fdc-bde9-67ca12bec768
+              schema:
+                $ref: '#/components/schemas/Tier'
+        '404':
+          description: Not found (or not this FXP's).
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE005
+                name: NOT_FOUND
+                description: no such rate
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags:
+      - Tier improvements
+      operationId: withdrawTier
+      summary: Withdraw a tier
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+        example: 7cbe496d-7e25-4fdc-bde9-67ca12bec768
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: Withdrawn.
+        '404':
+          description: Not found (or not this FXP's).
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE005
+                name: NOT_FOUND
+                description: no such rate
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/relationships/fxps/{fxpId}/psps:
+    get:
+      tags:
+      - PSP relationships
+      operationId: listRelationships
+      summary: PSPs this FXP may quote to (created by the network operator)
+      parameters:
+      - $ref: '#/components/parameters/FxpId'
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+        description: nextCursor from the previous page
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+        description: Page size
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: A page of relationships.
+          content:
+            application/json:
+              example:
+                items:
+                - createdDateTime: '2026-11-28T09:30:01.000Z'
+                  fxpId: FXPRGB2LXXX
+                  pspId: SRCPDEFFXXX
+                  pspImprovementBps: 3
+                  relationshipId: dbe4dbbd-9f73-40f5-be9d-5527117c8415
+                  updatedDateTime: '2026-11-28T09:30:01.000Z'
+                nextCursor: null
+        '403':
+          description: Not an FXP, or another FXP's data.
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE002
+                name: FORBIDDEN
+                description: FXPMSP may not read OTHRGB2LXXX
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/relationships/fxps/{fxpId}/psps/{pspId}:
+    get:
+      tags:
+      - PSP relationships
+      operationId: getRelationship
+      summary: One relationship
+      parameters:
+      - $ref: '#/components/parameters/FxpId'
+      - $ref: '#/components/parameters/PspId'
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: The relationship.
+          content:
+            application/json:
+              example:
+                createdDateTime: '2026-11-28T09:30:01.000Z'
+                fxpId: FXPRGB2LXXX
+                pspId: SRCPDEFFXXX
+                pspImprovementBps: 3
+                relationshipId: dbe4dbbd-9f73-40f5-be9d-5527117c8415
+                updatedDateTime: '2026-11-28T09:30:01.000Z'
+              schema:
+                $ref: '#/components/schemas/Relationship'
+        '404':
+          description: Not found (or not this FXP's).
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE005
+                name: NOT_FOUND
+                description: no such rate
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+      - PSP relationships
+      operationId: setPspImprovement
+      summary: Set the PSP-specific improvement
+      parameters:
+      - $ref: '#/components/parameters/FxpId'
+      - $ref: '#/components/parameters/PspId'
+      - $ref: '#/components/parameters/DemoMode'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              pspImprovementBps: 3
+      responses:
+        '200':
+          description: Updated. With tier 5 bps + PSP 3 bps, 1.37740000 is quoted as 1.37850192.
+          content:
+            application/json:
+              example:
+                createdDateTime: '2026-11-28T09:30:01.000Z'
+                fxpId: FXPRGB2LXXX
+                pspId: SRCPDEFFXXX
+                pspImprovementBps: 3
+                relationshipId: dbe4dbbd-9f73-40f5-be9d-5527117c8415
+                updatedDateTime: '2026-11-28T09:30:01.000Z'
+              schema:
+                $ref: '#/components/schemas/Relationship'
+        '404':
+          description: Not found (or not this FXP's).
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE005
+                name: NOT_FOUND
+                description: no such rate
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/fxp-transaction-summary:
+    get:
+      tags:
+      - Operations
+      operationId: transactionSummary
+      summary: Totals per corridor and currency
+      parameters:
+      - name: fromDate
+        in: query
+        required: true
+        schema:
+          type: string
+        description: YYYYMMDD (Nexus Day)
+        example: '20261128'
+      - name: toDate
+        in: query
+        required: true
+        schema:
+          type: string
+        description: YYYYMMDD
+        example: '20261128'
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: Summary (authoritative once the day is closed).
+          content:
+            application/json:
+              example:
+                authoritative: false
+                corridors:
+                - destinationCountry: SG
+                  destinationCurrency: SGD
+                  paymentCount: 1
+                  sourceCountry: DE
+                  sourceCurrency: EUR
+                  totalDestinationAmount: '135.67'
+                  totalSourceAmount: '98.5'
+                currencies:
+                - amountPaidOut: '0'
+                  amountReceived: '98.5'
+                  currency: EUR
+                  netAmount: '98.5'
+                - amountPaidOut: '135.67'
+                  amountReceived: '0'
+                  currency: SGD
+                  netAmount: '-135.67'
+                dataAsOf: '2026-11-28T09:30:05.000Z'
+                fromDate: '20261128'
+                periodEnd: '2026-11-28T15:59:59.999Z'
+                periodStart: '2026-11-27T16:00:00.000Z'
+                toDate: '20261128'
+  /v1/fxp-transaction-report:
+    get:
+      tags:
+      - Operations
+      operationId: transactionReport
+      summary: Daily transaction report (after the Nexus Day closes)
+      parameters:
+      - name: date
+        in: query
+        required: true
+        schema:
+          type: string
+        description: YYYYMMDD
+        example: '20261128'
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: 'The report (`reportType: FXPTXN`).'
+        '409':
+          description: The day has not closed yet.
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: BE902
+                name: REPORT_NOT_READY
+                description: the Nexus Day has not closed
+              schema:
+                $ref: '#/components/schemas/Error'
+  /v1/fxp-track-and-trace/{uetr}:
+    get:
+      tags:
+      - Operations
+      operationId: trackAndTrace
+      summary: One payment that used this FXP
+      parameters:
+      - name: uetr
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+        example: 3f2b1c9e-7a4d-4e8b-9c1a-5d6e7f8a9b0c
+      - $ref: '#/components/parameters/DemoMode'
+      responses:
+        '200':
+          description: Status and amounts.
+          content:
+            application/json:
+              example:
+                authoritative: false
+                completedAt: '2026-11-28T09:30:05.000Z'
+                dataAsOf: '2026-11-28T09:30:05.000Z'
+                destination:
+                  amount: '135.67'
+                  currency: SGD
+                  pspId: DSTPSGSGXXX
+                exchangeRate: '1.37740000'
+                fxpRateId: 58497aec-d8c9-47d4-98ce-c26c3b1bc89e
+                source:
+                  amount: '98.50'
+                  currency: EUR
+                  pspId: SRCPDEFFXXX
+                status: ACCC
+                uetr: 3f2b1c9e-7a4d-4e8b-9c1a-5d6e7f8a9b0c
+        '404':
+          description: Not found (or not this FXP's).
+          content:
+            application/json:
+              example:
+                statusCode: RJCT
+                reasonCode: TE005
+                name: NOT_FOUND
+                description: no such rate
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  parameters:
+    DemoMode:
+      name: X-Demo-Mode
+      in: header
+      required: false
+      schema:
+        type: boolean
+      description: Set by fxp on calls made in demo mode.
+    FxpId:
+      name: fxpId
+      in: path
+      required: true
+      schema:
+        type: string
+      example: FXPRGB2LXXX
+    PspId:
+      name: pspId
+      in: path
+      required: true
+      schema:
+        type: string
+      example: SRCPDEFFXXX
+  schemas:
+    Error:
+      type: object
+      required:
+      - statusCode
+      - reasonCode
+      - name
+      - description
+      properties:
+        statusCode:
+          type: string
+          enum:
+          - RJCT
+        reasonCode:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+    IAAccount:
+      type: object
+      properties:
+        addressTypeCode:
+          type: string
+          examples:
+          - ACCT
+        fields:
+          type: object
+          additionalProperties:
+            type: string
+    RateInput:
+      type: object
+      required:
+      - rate
+      properties:
+        sourceCountry:
+          type: string
+        sourceCurrency:
+          type: string
+        destinationCountry:
+          type: string
+        destinationCurrency:
+          type: string
+        sourceIAAccount:
+          $ref: '#/components/schemas/IAAccount'
+        destinationIAAccount:
+          $ref: '#/components/schemas/IAAccount'
+        rate:
+          type: string
+          pattern: ^\d+\.\d{8}$
+          description: Destination units per source unit, exactly 8 decimals.
+    Rate:
+      type: object
+      properties:
+        createdDateTime:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        destinationCountry:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        destinationCurrency:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        destinationIAAccount:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        destinationIps:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        expiryDateTime:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        fxpId:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        id:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        isExpired:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        rate:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        sourceCountry:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        sourceCurrency:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        sourceIAAccount:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+        sourceIps:
+          type:
+          - string
+          - boolean
+          - object
+          - 'null'
+    Tier:
+      type: object
+      properties:
+        createdDateTime:
+          type:
+          - string
+          - integer
+          - boolean
+          - 'null'
+        expiryDateTime:
+          type:
+          - string
+          - integer
+          - boolean
+          - 'null'
+        fxpId:
+          type:
+          - string
+          - integer
+          - boolean
+          - 'null'
+        improvementBps:
+          type:
+          - string
+          - integer
+          - boolean
+          - 'null'
+        isExpired:
+          type:
+          - string
+          - integer
+          - boolean
+          - 'null'
+        sourceCurrency:
+          type:
+          - string
+          - integer
+          - boolean
+          - 'null'
+        threshold:
+          type:
+          - string
+          - integer
+          - boolean
+          - 'null'
+        tierId:
+          type:
+          - string
+          - integer
+          - boolean
+          - 'null'
+    Relationship:
+      type: object
+      properties:
+        createdDateTime:
+          type:
+          - string
+          - integer
+        fxpId:
+          type:
+          - string
+          - integer
+        pspId:
+          type:
+          - string
+          - integer
+        pspImprovementBps:
+          type:
+          - string
+          - integer
+        relationshipId:
+          type:
+          - string
+          - integer
+        updatedDateTime:
+          type:
+          - string
+          - integer
