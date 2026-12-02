@@ -18,3 +18,6 @@ build/
 *.p12
 *.jks
 *.key
+
+# Certificates and keys made by k8s/fxp/setup-hub-access.sh: never commit them.
+k8s/fxp/certs/
