@@ -33,6 +33,18 @@ management:
 springdoc:
   api-docs:
     path: /v3/api-docs
+  # The Swagger page shows what fxp hosts (openapi.yaml), then the NexusPay endpoints it calls, then the generated docs.
+  swagger-ui:
+    urls:
+      - name: "fxp (contract)"
+        url: /openapi.yaml
+      - name: "NexusPay FXP API (called by fxp)"
+        url: /nexuspay-fxp-api.yaml
+      - name: "As implemented (generated)"
+        url: /v3/api-docs
+    urls-primary-name: "fxp (contract)"
+    tags-sorter: alpha
+    try-it-out-enabled: true
 
 # Direct participant: mTLS to the NexusPay gateway and Fabric identity. Fill in per environment;
 # in the cloud, mount the certificate and key from a secret (e.g. at /etc/nexuspay/certs) and point these at it.
