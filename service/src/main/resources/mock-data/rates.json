@@ -1,0 +1,4084 @@
+{
+  "rates": [
+    {
+      "minute": 0,
+      "rates": [
+        {
+          "rateId": "RATE-00001",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.25000000"
+        },
+        {
+          "rateId": "RATE-00002",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.10000000"
+        },
+        {
+          "rateId": "RATE-00003",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45000000"
+        },
+        {
+          "rateId": "RATE-00004",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.31000000"
+        },
+        {
+          "rateId": "RATE-00005",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.15000000"
+        },
+        {
+          "rateId": "RATE-00006",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.51000000"
+        },
+        {
+          "rateId": "RATE-00007",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.18000000"
+        },
+        {
+          "rateId": "RATE-00008",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06000000"
+        },
+        {
+          "rateId": "RATE-00009",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.40000000"
+        }
+      ]
+    },
+    {
+      "minute": 1,
+      "rates": [
+        {
+          "rateId": "RATE-00010",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.23506421"
+        },
+        {
+          "rateId": "RATE-00011",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.11272656"
+        },
+        {
+          "rateId": "RATE-00012",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43743731"
+        },
+        {
+          "rateId": "RATE-00013",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29719742"
+        },
+        {
+          "rateId": "RATE-00014",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.16345185"
+        },
+        {
+          "rateId": "RATE-00015",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.49451802"
+        },
+        {
+          "rateId": "RATE-00016",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19786905"
+        },
+        {
+          "rateId": "RATE-00017",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.05263810"
+        },
+        {
+          "rateId": "RATE-00018",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.39364425"
+        }
+      ]
+    },
+    {
+      "minute": 2,
+      "rates": [
+        {
+          "rateId": "RATE-00019",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.25118376"
+        },
+        {
+          "rateId": "RATE-00020",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12165385"
+        },
+        {
+          "rateId": "RATE-00021",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.44965627"
+        },
+        {
+          "rateId": "RATE-00022",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.30240423"
+        },
+        {
+          "rateId": "RATE-00023",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.15245590"
+        },
+        {
+          "rateId": "RATE-00024",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.50461533"
+        },
+        {
+          "rateId": "RATE-00025",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.21288812"
+        },
+        {
+          "rateId": "RATE-00026",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.05551082"
+        },
+        {
+          "rateId": "RATE-00027",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41001277"
+        }
+      ]
+    },
+    {
+      "minute": 3,
+      "rates": [
+        {
+          "rateId": "RATE-00028",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.24407116"
+        },
+        {
+          "rateId": "RATE-00029",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12309469"
+        },
+        {
+          "rateId": "RATE-00030",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.46190781"
+        },
+        {
+          "rateId": "RATE-00031",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29205709"
+        },
+        {
+          "rateId": "RATE-00032",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.16393930"
+        },
+        {
+          "rateId": "RATE-00033",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.50866932"
+        },
+        {
+          "rateId": "RATE-00034",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.21647956"
+        },
+        {
+          "rateId": "RATE-00035",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.05581433"
+        },
+        {
+          "rateId": "RATE-00036",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41181991"
+        }
+      ]
+    },
+    {
+      "minute": 4,
+      "rates": [
+        {
+          "rateId": "RATE-00037",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.22437037"
+        },
+        {
+          "rateId": "RATE-00038",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12938369"
+        },
+        {
+          "rateId": "RATE-00039",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45516345"
+        },
+        {
+          "rateId": "RATE-00040",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.30723783"
+        },
+        {
+          "rateId": "RATE-00041",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17454124"
+        },
+        {
+          "rateId": "RATE-00042",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.49200315"
+        },
+        {
+          "rateId": "RATE-00043",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.22156086"
+        },
+        {
+          "rateId": "RATE-00044",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.04704570"
+        },
+        {
+          "rateId": "RATE-00045",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41141911"
+        }
+      ]
+    },
+    {
+      "minute": 5,
+      "rates": [
+        {
+          "rateId": "RATE-00046",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.21002668"
+        },
+        {
+          "rateId": "RATE-00047",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.14194529"
+        },
+        {
+          "rateId": "RATE-00048",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45989548"
+        },
+        {
+          "rateId": "RATE-00049",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29986275"
+        },
+        {
+          "rateId": "RATE-00050",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17881641"
+        },
+        {
+          "rateId": "RATE-00051",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.50522440"
+        },
+        {
+          "rateId": "RATE-00052",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.20947412"
+        },
+        {
+          "rateId": "RATE-00053",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03811787"
+        },
+        {
+          "rateId": "RATE-00054",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41704136"
+        }
+      ]
+    },
+    {
+      "minute": 6,
+      "rates": [
+        {
+          "rateId": "RATE-00055",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.21638027"
+        },
+        {
+          "rateId": "RATE-00056",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.15186417"
+        },
+        {
+          "rateId": "RATE-00057",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.47225302"
+        },
+        {
+          "rateId": "RATE-00058",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.31581265"
+        },
+        {
+          "rateId": "RATE-00059",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18000579"
+        },
+        {
+          "rateId": "RATE-00060",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.49189424"
+        },
+        {
+          "rateId": "RATE-00061",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.22972724"
+        },
+        {
+          "rateId": "RATE-00062",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03225951"
+        },
+        {
+          "rateId": "RATE-00063",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41576903"
+        }
+      ]
+    },
+    {
+      "minute": 7,
+      "rates": [
+        {
+          "rateId": "RATE-00064",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19743806"
+        },
+        {
+          "rateId": "RATE-00065",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.14680016"
+        },
+        {
+          "rateId": "RATE-00066",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.47656128"
+        },
+        {
+          "rateId": "RATE-00067",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29822443"
+        },
+        {
+          "rateId": "RATE-00068",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18695635"
+        },
+        {
+          "rateId": "RATE-00069",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.50485643"
+        },
+        {
+          "rateId": "RATE-00070",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.23727503"
+        },
+        {
+          "rateId": "RATE-00071",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.04025919"
+        },
+        {
+          "rateId": "RATE-00072",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42329434"
+        }
+      ]
+    },
+    {
+      "minute": 8,
+      "rates": [
+        {
+          "rateId": "RATE-00073",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19009037"
+        },
+        {
+          "rateId": "RATE-00074",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.13848176"
+        },
+        {
+          "rateId": "RATE-00075",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.46234580"
+        },
+        {
+          "rateId": "RATE-00076",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.30683537"
+        },
+        {
+          "rateId": "RATE-00077",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18895306"
+        },
+        {
+          "rateId": "RATE-00078",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.50282593"
+        },
+        {
+          "rateId": "RATE-00079",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.22706740"
+        },
+        {
+          "rateId": "RATE-00080",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.04225439"
+        },
+        {
+          "rateId": "RATE-00081",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41296927"
+        }
+      ]
+    },
+    {
+      "minute": 9,
+      "rates": [
+        {
+          "rateId": "RATE-00082",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19862289"
+        },
+        {
+          "rateId": "RATE-00083",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.13714380"
+        },
+        {
+          "rateId": "RATE-00084",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45351543"
+        },
+        {
+          "rateId": "RATE-00085",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29335928"
+        },
+        {
+          "rateId": "RATE-00086",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18086890"
+        },
+        {
+          "rateId": "RATE-00087",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.50236613"
+        },
+        {
+          "rateId": "RATE-00088",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.20717442"
+        },
+        {
+          "rateId": "RATE-00089",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03396459"
+        },
+        {
+          "rateId": "RATE-00090",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42179803"
+        }
+      ]
+    },
+    {
+      "minute": 10,
+      "rates": [
+        {
+          "rateId": "RATE-00091",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.20592225"
+        },
+        {
+          "rateId": "RATE-00092",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.15029498"
+        },
+        {
+          "rateId": "RATE-00093",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43882520"
+        },
+        {
+          "rateId": "RATE-00094",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.31161733"
+        },
+        {
+          "rateId": "RATE-00095",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18643621"
+        },
+        {
+          "rateId": "RATE-00096",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.50804132"
+        },
+        {
+          "rateId": "RATE-00097",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.22158840"
+        },
+        {
+          "rateId": "RATE-00098",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03358763"
+        },
+        {
+          "rateId": "RATE-00099",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43029483"
+        }
+      ]
+    },
+    {
+      "minute": 11,
+      "rates": [
+        {
+          "rateId": "RATE-00100",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19089573"
+        },
+        {
+          "rateId": "RATE-00101",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.16095334"
+        },
+        {
+          "rateId": "RATE-00102",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42942239"
+        },
+        {
+          "rateId": "RATE-00103",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29474666"
+        },
+        {
+          "rateId": "RATE-00104",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18059121"
+        },
+        {
+          "rateId": "RATE-00105",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.50918839"
+        },
+        {
+          "rateId": "RATE-00106",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.21333197"
+        },
+        {
+          "rateId": "RATE-00107",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03215191"
+        },
+        {
+          "rateId": "RATE-00108",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43741285"
+        }
+      ]
+    },
+    {
+      "minute": 12,
+      "rates": [
+        {
+          "rateId": "RATE-00109",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19230480"
+        },
+        {
+          "rateId": "RATE-00110",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.16187544"
+        },
+        {
+          "rateId": "RATE-00111",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43058114"
+        },
+        {
+          "rateId": "RATE-00112",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29407021"
+        },
+        {
+          "rateId": "RATE-00113",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17871310"
+        },
+        {
+          "rateId": "RATE-00114",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.50674972"
+        },
+        {
+          "rateId": "RATE-00115",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.20240622"
+        },
+        {
+          "rateId": "RATE-00116",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.02929805"
+        },
+        {
+          "rateId": "RATE-00117",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43283455"
+        }
+      ]
+    },
+    {
+      "minute": 13,
+      "rates": [
+        {
+          "rateId": "RATE-00118",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.18187387"
+        },
+        {
+          "rateId": "RATE-00119",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.16212295"
+        },
+        {
+          "rateId": "RATE-00120",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42433883"
+        },
+        {
+          "rateId": "RATE-00121",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27852900"
+        },
+        {
+          "rateId": "RATE-00122",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17307801"
+        },
+        {
+          "rateId": "RATE-00123",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.49684249"
+        },
+        {
+          "rateId": "RATE-00124",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.21556819"
+        },
+        {
+          "rateId": "RATE-00125",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03977245"
+        },
+        {
+          "rateId": "RATE-00126",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41606666"
+        }
+      ]
+    },
+    {
+      "minute": 14,
+      "rates": [
+        {
+          "rateId": "RATE-00127",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.16183176"
+        },
+        {
+          "rateId": "RATE-00128",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.15617384"
+        },
+        {
+          "rateId": "RATE-00129",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41730418"
+        },
+        {
+          "rateId": "RATE-00130",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27390525"
+        },
+        {
+          "rateId": "RATE-00131",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.16654500"
+        },
+        {
+          "rateId": "RATE-00132",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.50298795"
+        },
+        {
+          "rateId": "RATE-00133",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.21549454"
+        },
+        {
+          "rateId": "RATE-00134",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.04832824"
+        },
+        {
+          "rateId": "RATE-00135",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42861806"
+        }
+      ]
+    },
+    {
+      "minute": 15,
+      "rates": [
+        {
+          "rateId": "RATE-00136",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.17126074"
+        },
+        {
+          "rateId": "RATE-00137",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.14543258"
+        },
+        {
+          "rateId": "RATE-00138",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42891916"
+        },
+        {
+          "rateId": "RATE-00139",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.26678748"
+        },
+        {
+          "rateId": "RATE-00140",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17728030"
+        },
+        {
+          "rateId": "RATE-00141",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.51868305"
+        },
+        {
+          "rateId": "RATE-00142",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.22730314"
+        },
+        {
+          "rateId": "RATE-00143",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06112889"
+        },
+        {
+          "rateId": "RATE-00144",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42442236"
+        }
+      ]
+    },
+    {
+      "minute": 16,
+      "rates": [
+        {
+          "rateId": "RATE-00145",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19000440"
+        },
+        {
+          "rateId": "RATE-00146",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.14294981"
+        },
+        {
+          "rateId": "RATE-00147",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.44016677"
+        },
+        {
+          "rateId": "RATE-00148",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.26846168"
+        },
+        {
+          "rateId": "RATE-00149",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17417514"
+        },
+        {
+          "rateId": "RATE-00150",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.52954967"
+        },
+        {
+          "rateId": "RATE-00151",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.23590731"
+        },
+        {
+          "rateId": "RATE-00152",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.05098887"
+        },
+        {
+          "rateId": "RATE-00153",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.40704360"
+        }
+      ]
+    },
+    {
+      "minute": 17,
+      "rates": [
+        {
+          "rateId": "RATE-00154",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.17391094"
+        },
+        {
+          "rateId": "RATE-00155",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12962094"
+        },
+        {
+          "rateId": "RATE-00156",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43972257"
+        },
+        {
+          "rateId": "RATE-00157",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27611110"
+        },
+        {
+          "rateId": "RATE-00158",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17531897"
+        },
+        {
+          "rateId": "RATE-00159",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.53064754"
+        },
+        {
+          "rateId": "RATE-00160",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.25642445"
+        },
+        {
+          "rateId": "RATE-00161",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.05971388"
+        },
+        {
+          "rateId": "RATE-00162",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42078627"
+        }
+      ]
+    },
+    {
+      "minute": 18,
+      "rates": [
+        {
+          "rateId": "RATE-00163",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.17253044"
+        },
+        {
+          "rateId": "RATE-00164",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12520915"
+        },
+        {
+          "rateId": "RATE-00165",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45061840"
+        },
+        {
+          "rateId": "RATE-00166",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27118760"
+        },
+        {
+          "rateId": "RATE-00167",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18889339"
+        },
+        {
+          "rateId": "RATE-00168",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.52606085"
+        },
+        {
+          "rateId": "RATE-00169",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27430678"
+        },
+        {
+          "rateId": "RATE-00170",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.04908496"
+        },
+        {
+          "rateId": "RATE-00171",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.40642974"
+        }
+      ]
+    },
+    {
+      "minute": 19,
+      "rates": [
+        {
+          "rateId": "RATE-00172",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.17630317"
+        },
+        {
+          "rateId": "RATE-00173",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12395791"
+        },
+        {
+          "rateId": "RATE-00174",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.44638264"
+        },
+        {
+          "rateId": "RATE-00175",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27112946"
+        },
+        {
+          "rateId": "RATE-00176",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18988640"
+        },
+        {
+          "rateId": "RATE-00177",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.54070186"
+        },
+        {
+          "rateId": "RATE-00178",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.26621734"
+        },
+        {
+          "rateId": "RATE-00179",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03934401"
+        },
+        {
+          "rateId": "RATE-00180",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.40000138"
+        }
+      ]
+    },
+    {
+      "minute": 20,
+      "rates": [
+        {
+          "rateId": "RATE-00181",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.16998435"
+        },
+        {
+          "rateId": "RATE-00182",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12003133"
+        },
+        {
+          "rateId": "RATE-00183",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45872004"
+        },
+        {
+          "rateId": "RATE-00184",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28288179"
+        },
+        {
+          "rateId": "RATE-00185",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18624842"
+        },
+        {
+          "rateId": "RATE-00186",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.54457955"
+        },
+        {
+          "rateId": "RATE-00187",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28168034"
+        },
+        {
+          "rateId": "RATE-00188",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.02872589"
+        },
+        {
+          "rateId": "RATE-00189",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41481685"
+        }
+      ]
+    },
+    {
+      "minute": 21,
+      "rates": [
+        {
+          "rateId": "RATE-00190",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.18658862"
+        },
+        {
+          "rateId": "RATE-00191",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12842330"
+        },
+        {
+          "rateId": "RATE-00192",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.44588021"
+        },
+        {
+          "rateId": "RATE-00193",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27091633"
+        },
+        {
+          "rateId": "RATE-00194",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.19327752"
+        },
+        {
+          "rateId": "RATE-00195",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.53548771"
+        },
+        {
+          "rateId": "RATE-00196",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28958120"
+        },
+        {
+          "rateId": "RATE-00197",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03799836"
+        },
+        {
+          "rateId": "RATE-00198",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41849155"
+        }
+      ]
+    },
+    {
+      "minute": 22,
+      "rates": [
+        {
+          "rateId": "RATE-00199",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19294144"
+        },
+        {
+          "rateId": "RATE-00200",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.13573974"
+        },
+        {
+          "rateId": "RATE-00201",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43845366"
+        },
+        {
+          "rateId": "RATE-00202",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27397600"
+        },
+        {
+          "rateId": "RATE-00203",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.20180070"
+        },
+        {
+          "rateId": "RATE-00204",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.55293353"
+        },
+        {
+          "rateId": "RATE-00205",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28745044"
+        },
+        {
+          "rateId": "RATE-00206",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.02597439"
+        },
+        {
+          "rateId": "RATE-00207",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.40289313"
+        }
+      ]
+    },
+    {
+      "minute": 23,
+      "rates": [
+        {
+          "rateId": "RATE-00208",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.17405534"
+        },
+        {
+          "rateId": "RATE-00209",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12737009"
+        },
+        {
+          "rateId": "RATE-00210",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43219709"
+        },
+        {
+          "rateId": "RATE-00211",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.25876269"
+        },
+        {
+          "rateId": "RATE-00212",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.20424522"
+        },
+        {
+          "rateId": "RATE-00213",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.56661044"
+        },
+        {
+          "rateId": "RATE-00214",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29263423"
+        },
+        {
+          "rateId": "RATE-00215",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.02984528"
+        },
+        {
+          "rateId": "RATE-00216",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41000026"
+        }
+      ]
+    },
+    {
+      "minute": 24,
+      "rates": [
+        {
+          "rateId": "RATE-00217",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.17853643"
+        },
+        {
+          "rateId": "RATE-00218",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12091394"
+        },
+        {
+          "rateId": "RATE-00219",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42058430"
+        },
+        {
+          "rateId": "RATE-00220",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.24318718"
+        },
+        {
+          "rateId": "RATE-00221",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.19985904"
+        },
+        {
+          "rateId": "RATE-00222",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.57021744"
+        },
+        {
+          "rateId": "RATE-00223",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27792334"
+        },
+        {
+          "rateId": "RATE-00224",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.04099074"
+        },
+        {
+          "rateId": "RATE-00225",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41325596"
+        }
+      ]
+    },
+    {
+      "minute": 25,
+      "rates": [
+        {
+          "rateId": "RATE-00226",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.16340878"
+        },
+        {
+          "rateId": "RATE-00227",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.10964334"
+        },
+        {
+          "rateId": "RATE-00228",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41085754"
+        },
+        {
+          "rateId": "RATE-00229",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.22819425"
+        },
+        {
+          "rateId": "RATE-00230",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.20327063"
+        },
+        {
+          "rateId": "RATE-00231",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.58784034"
+        },
+        {
+          "rateId": "RATE-00232",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29853044"
+        },
+        {
+          "rateId": "RATE-00233",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03577017"
+        },
+        {
+          "rateId": "RATE-00234",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42659578"
+        }
+      ]
+    },
+    {
+      "minute": 26,
+      "rates": [
+        {
+          "rateId": "RATE-00235",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.14265174"
+        },
+        {
+          "rateId": "RATE-00236",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.11004398"
+        },
+        {
+          "rateId": "RATE-00237",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42326577"
+        },
+        {
+          "rateId": "RATE-00238",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.24083488"
+        },
+        {
+          "rateId": "RATE-00239",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.21314260"
+        },
+        {
+          "rateId": "RATE-00240",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.58940311"
+        },
+        {
+          "rateId": "RATE-00241",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28934330"
+        },
+        {
+          "rateId": "RATE-00242",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03910376"
+        },
+        {
+          "rateId": "RATE-00243",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42471001"
+        }
+      ]
+    },
+    {
+      "minute": 27,
+      "rates": [
+        {
+          "rateId": "RATE-00244",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.14045337"
+        },
+        {
+          "rateId": "RATE-00245",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.11301024"
+        },
+        {
+          "rateId": "RATE-00246",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43071270"
+        },
+        {
+          "rateId": "RATE-00247",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.24096605"
+        },
+        {
+          "rateId": "RATE-00248",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.20118666"
+        },
+        {
+          "rateId": "RATE-00249",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.60258383"
+        },
+        {
+          "rateId": "RATE-00250",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28483374"
+        },
+        {
+          "rateId": "RATE-00251",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.04285900"
+        },
+        {
+          "rateId": "RATE-00252",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.44148903"
+        }
+      ]
+    },
+    {
+      "minute": 28,
+      "rates": [
+        {
+          "rateId": "RATE-00253",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.14807769"
+        },
+        {
+          "rateId": "RATE-00254",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.10076715"
+        },
+        {
+          "rateId": "RATE-00255",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41757540"
+        },
+        {
+          "rateId": "RATE-00256",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.26018672"
+        },
+        {
+          "rateId": "RATE-00257",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.19229211"
+        },
+        {
+          "rateId": "RATE-00258",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.62019796"
+        },
+        {
+          "rateId": "RATE-00259",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29590598"
+        },
+        {
+          "rateId": "RATE-00260",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03927853"
+        },
+        {
+          "rateId": "RATE-00261",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45484492"
+        }
+      ]
+    },
+    {
+      "minute": 29,
+      "rates": [
+        {
+          "rateId": "RATE-00262",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.13483231"
+        },
+        {
+          "rateId": "RATE-00263",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.11175631"
+        },
+        {
+          "rateId": "RATE-00264",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41767762"
+        },
+        {
+          "rateId": "RATE-00265",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.25309550"
+        },
+        {
+          "rateId": "RATE-00266",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.19046469"
+        },
+        {
+          "rateId": "RATE-00267",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.61665653"
+        },
+        {
+          "rateId": "RATE-00268",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29510004"
+        },
+        {
+          "rateId": "RATE-00269",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.02897503"
+        },
+        {
+          "rateId": "RATE-00270",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.46330324"
+        }
+      ]
+    },
+    {
+      "minute": 30,
+      "rates": [
+        {
+          "rateId": "RATE-00271",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.15310132"
+        },
+        {
+          "rateId": "RATE-00272",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.10735929"
+        },
+        {
+          "rateId": "RATE-00273",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43246054"
+        },
+        {
+          "rateId": "RATE-00274",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.24477810"
+        },
+        {
+          "rateId": "RATE-00275",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17915024"
+        },
+        {
+          "rateId": "RATE-00276",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.61778436"
+        },
+        {
+          "rateId": "RATE-00277",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.30792192"
+        },
+        {
+          "rateId": "RATE-00278",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.02744505"
+        },
+        {
+          "rateId": "RATE-00279",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.46343044"
+        }
+      ]
+    },
+    {
+      "minute": 31,
+      "rates": [
+        {
+          "rateId": "RATE-00280",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.16899853"
+        },
+        {
+          "rateId": "RATE-00281",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.11359782"
+        },
+        {
+          "rateId": "RATE-00282",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41946579"
+        },
+        {
+          "rateId": "RATE-00283",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.25450199"
+        },
+        {
+          "rateId": "RATE-00284",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17052120"
+        },
+        {
+          "rateId": "RATE-00285",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.60450008"
+        },
+        {
+          "rateId": "RATE-00286",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.32488575"
+        },
+        {
+          "rateId": "RATE-00287",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.01731536"
+        },
+        {
+          "rateId": "RATE-00288",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.48130905"
+        }
+      ]
+    },
+    {
+      "minute": 32,
+      "rates": [
+        {
+          "rateId": "RATE-00289",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.17654408"
+        },
+        {
+          "rateId": "RATE-00290",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12269001"
+        },
+        {
+          "rateId": "RATE-00291",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.40838769"
+        },
+        {
+          "rateId": "RATE-00292",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.26858650"
+        },
+        {
+          "rateId": "RATE-00293",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17443303"
+        },
+        {
+          "rateId": "RATE-00294",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.59804412"
+        },
+        {
+          "rateId": "RATE-00295",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.31432088"
+        },
+        {
+          "rateId": "RATE-00296",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.02205006"
+        },
+        {
+          "rateId": "RATE-00297",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.46520060"
+        }
+      ]
+    },
+    {
+      "minute": 33,
+      "rates": [
+        {
+          "rateId": "RATE-00298",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.18008922"
+        },
+        {
+          "rateId": "RATE-00299",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12106944"
+        },
+        {
+          "rateId": "RATE-00300",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41865764"
+        },
+        {
+          "rateId": "RATE-00301",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28554681"
+        },
+        {
+          "rateId": "RATE-00302",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18123553"
+        },
+        {
+          "rateId": "RATE-00303",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.60708968"
+        },
+        {
+          "rateId": "RATE-00304",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.31267356"
+        },
+        {
+          "rateId": "RATE-00305",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03248012"
+        },
+        {
+          "rateId": "RATE-00306",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.47466995"
+        }
+      ]
+    },
+    {
+      "minute": 34,
+      "rates": [
+        {
+          "rateId": "RATE-00307",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19847948"
+        },
+        {
+          "rateId": "RATE-00308",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.11921463"
+        },
+        {
+          "rateId": "RATE-00309",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41856843"
+        },
+        {
+          "rateId": "RATE-00310",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28494381"
+        },
+        {
+          "rateId": "RATE-00311",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17200187"
+        },
+        {
+          "rateId": "RATE-00312",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.60607149"
+        },
+        {
+          "rateId": "RATE-00313",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29263626"
+        },
+        {
+          "rateId": "RATE-00314",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03951596"
+        },
+        {
+          "rateId": "RATE-00315",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.47159491"
+        }
+      ]
+    },
+    {
+      "minute": 35,
+      "rates": [
+        {
+          "rateId": "RATE-00316",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.18347928"
+        },
+        {
+          "rateId": "RATE-00317",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12739283"
+        },
+        {
+          "rateId": "RATE-00318",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.40912275"
+        },
+        {
+          "rateId": "RATE-00319",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.30484767"
+        },
+        {
+          "rateId": "RATE-00320",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18307217"
+        },
+        {
+          "rateId": "RATE-00321",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.59184496"
+        },
+        {
+          "rateId": "RATE-00322",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29368448"
+        },
+        {
+          "rateId": "RATE-00323",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03076275"
+        },
+        {
+          "rateId": "RATE-00324",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.46762418"
+        }
+      ]
+    },
+    {
+      "minute": 36,
+      "rates": [
+        {
+          "rateId": "RATE-00325",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.20152674"
+        },
+        {
+          "rateId": "RATE-00326",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.13324241"
+        },
+        {
+          "rateId": "RATE-00327",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41054187"
+        },
+        {
+          "rateId": "RATE-00328",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28684445"
+        },
+        {
+          "rateId": "RATE-00329",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18493166"
+        },
+        {
+          "rateId": "RATE-00330",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.59696131"
+        },
+        {
+          "rateId": "RATE-00331",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.30764095"
+        },
+        {
+          "rateId": "RATE-00332",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03428662"
+        },
+        {
+          "rateId": "RATE-00333",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45354155"
+        }
+      ]
+    },
+    {
+      "minute": 37,
+      "rates": [
+        {
+          "rateId": "RATE-00334",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19704168"
+        },
+        {
+          "rateId": "RATE-00335",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12863907"
+        },
+        {
+          "rateId": "RATE-00336",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41346756"
+        },
+        {
+          "rateId": "RATE-00337",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27026806"
+        },
+        {
+          "rateId": "RATE-00338",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17931040"
+        },
+        {
+          "rateId": "RATE-00339",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.60697477"
+        },
+        {
+          "rateId": "RATE-00340",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29216239"
+        },
+        {
+          "rateId": "RATE-00341",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.03787679"
+        },
+        {
+          "rateId": "RATE-00342",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45889066"
+        }
+      ]
+    },
+    {
+      "minute": 38,
+      "rates": [
+        {
+          "rateId": "RATE-00343",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.21507454"
+        },
+        {
+          "rateId": "RATE-00344",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12130117"
+        },
+        {
+          "rateId": "RATE-00345",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41656405"
+        },
+        {
+          "rateId": "RATE-00346",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.26234215"
+        },
+        {
+          "rateId": "RATE-00347",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.19193671"
+        },
+        {
+          "rateId": "RATE-00348",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.59810793"
+        },
+        {
+          "rateId": "RATE-00349",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29401628"
+        },
+        {
+          "rateId": "RATE-00350",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.04887553"
+        },
+        {
+          "rateId": "RATE-00351",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.44315052"
+        }
+      ]
+    },
+    {
+      "minute": 39,
+      "rates": [
+        {
+          "rateId": "RATE-00352",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.23160514"
+        },
+        {
+          "rateId": "RATE-00353",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.13100988"
+        },
+        {
+          "rateId": "RATE-00354",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.40749411"
+        },
+        {
+          "rateId": "RATE-00355",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.25990600"
+        },
+        {
+          "rateId": "RATE-00356",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18898463"
+        },
+        {
+          "rateId": "RATE-00357",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.60285478"
+        },
+        {
+          "rateId": "RATE-00358",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27391167"
+        },
+        {
+          "rateId": "RATE-00359",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06028106"
+        },
+        {
+          "rateId": "RATE-00360",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43118020"
+        }
+      ]
+    },
+    {
+      "minute": 40,
+      "rates": [
+        {
+          "rateId": "RATE-00361",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.21163009"
+        },
+        {
+          "rateId": "RATE-00362",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12942881"
+        },
+        {
+          "rateId": "RATE-00363",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41169878"
+        },
+        {
+          "rateId": "RATE-00364",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.24877186"
+        },
+        {
+          "rateId": "RATE-00365",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.17882581"
+        },
+        {
+          "rateId": "RATE-00366",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.58756395"
+        },
+        {
+          "rateId": "RATE-00367",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27048733"
+        },
+        {
+          "rateId": "RATE-00368",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06769126"
+        },
+        {
+          "rateId": "RATE-00369",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.44288801"
+        }
+      ]
+    },
+    {
+      "minute": 41,
+      "rates": [
+        {
+          "rateId": "RATE-00370",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19524065"
+        },
+        {
+          "rateId": "RATE-00371",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.11605591"
+        },
+        {
+          "rateId": "RATE-00372",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.41085956"
+        },
+        {
+          "rateId": "RATE-00373",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.25113204"
+        },
+        {
+          "rateId": "RATE-00374",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.18857758"
+        },
+        {
+          "rateId": "RATE-00375",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.58310214"
+        },
+        {
+          "rateId": "RATE-00376",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27758026"
+        },
+        {
+          "rateId": "RATE-00377",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.05804016"
+        },
+        {
+          "rateId": "RATE-00378",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45184872"
+        }
+      ]
+    },
+    {
+      "minute": 42,
+      "rates": [
+        {
+          "rateId": "RATE-00379",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19061524"
+        },
+        {
+          "rateId": "RATE-00380",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.12779517"
+        },
+        {
+          "rateId": "RATE-00381",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.40057107"
+        },
+        {
+          "rateId": "RATE-00382",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.24096505"
+        },
+        {
+          "rateId": "RATE-00383",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.19486766"
+        },
+        {
+          "rateId": "RATE-00384",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.58220894"
+        },
+        {
+          "rateId": "RATE-00385",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28894052"
+        },
+        {
+          "rateId": "RATE-00386",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06467739"
+        },
+        {
+          "rateId": "RATE-00387",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.44715913"
+        }
+      ]
+    },
+    {
+      "minute": 43,
+      "rates": [
+        {
+          "rateId": "RATE-00388",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.18174569"
+        },
+        {
+          "rateId": "RATE-00389",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.11760527"
+        },
+        {
+          "rateId": "RATE-00390",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.39135390"
+        },
+        {
+          "rateId": "RATE-00391",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.25878193"
+        },
+        {
+          "rateId": "RATE-00392",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.19896474"
+        },
+        {
+          "rateId": "RATE-00393",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.59276577"
+        },
+        {
+          "rateId": "RATE-00394",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29940405"
+        },
+        {
+          "rateId": "RATE-00395",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06767755"
+        },
+        {
+          "rateId": "RATE-00396",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.44134376"
+        }
+      ]
+    },
+    {
+      "minute": 44,
+      "rates": [
+        {
+          "rateId": "RATE-00397",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.18846428"
+        },
+        {
+          "rateId": "RATE-00398",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.11247660"
+        },
+        {
+          "rateId": "RATE-00399",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.37776801"
+        },
+        {
+          "rateId": "RATE-00400",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27664013"
+        },
+        {
+          "rateId": "RATE-00401",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.20865551"
+        },
+        {
+          "rateId": "RATE-00402",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.61024063"
+        },
+        {
+          "rateId": "RATE-00403",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28759203"
+        },
+        {
+          "rateId": "RATE-00404",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.07784104"
+        },
+        {
+          "rateId": "RATE-00405",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43485681"
+        }
+      ]
+    },
+    {
+      "minute": 45,
+      "rates": [
+        {
+          "rateId": "RATE-00406",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.20695219"
+        },
+        {
+          "rateId": "RATE-00407",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.10183178"
+        },
+        {
+          "rateId": "RATE-00408",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.36021127"
+        },
+        {
+          "rateId": "RATE-00409",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.26998735"
+        },
+        {
+          "rateId": "RATE-00410",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.20897060"
+        },
+        {
+          "rateId": "RATE-00411",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.62654755"
+        },
+        {
+          "rateId": "RATE-00412",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27851367"
+        },
+        {
+          "rateId": "RATE-00413",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.07445920"
+        },
+        {
+          "rateId": "RATE-00414",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43259787"
+        }
+      ]
+    },
+    {
+      "minute": 46,
+      "rates": [
+        {
+          "rateId": "RATE-00415",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.21308239"
+        },
+        {
+          "rateId": "RATE-00416",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.10148039"
+        },
+        {
+          "rateId": "RATE-00417",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.36017816"
+        },
+        {
+          "rateId": "RATE-00418",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28097238"
+        },
+        {
+          "rateId": "RATE-00419",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.21924502"
+        },
+        {
+          "rateId": "RATE-00420",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.62160331"
+        },
+        {
+          "rateId": "RATE-00421",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29407523"
+        },
+        {
+          "rateId": "RATE-00422",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.07909777"
+        },
+        {
+          "rateId": "RATE-00423",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.44087918"
+        }
+      ]
+    },
+    {
+      "minute": 47,
+      "rates": [
+        {
+          "rateId": "RATE-00424",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.21072652"
+        },
+        {
+          "rateId": "RATE-00425",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.09448934"
+        },
+        {
+          "rateId": "RATE-00426",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.37392554"
+        },
+        {
+          "rateId": "RATE-00427",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27729050"
+        },
+        {
+          "rateId": "RATE-00428",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.21944601"
+        },
+        {
+          "rateId": "RATE-00429",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.61825881"
+        },
+        {
+          "rateId": "RATE-00430",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.30630606"
+        },
+        {
+          "rateId": "RATE-00431",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.07677938"
+        },
+        {
+          "rateId": "RATE-00432",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.42574095"
+        }
+      ]
+    },
+    {
+      "minute": 48,
+      "rates": [
+        {
+          "rateId": "RATE-00433",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.22730531"
+        },
+        {
+          "rateId": "RATE-00434",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.09294785"
+        },
+        {
+          "rateId": "RATE-00435",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.36282994"
+        },
+        {
+          "rateId": "RATE-00436",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28247738"
+        },
+        {
+          "rateId": "RATE-00437",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.22019668"
+        },
+        {
+          "rateId": "RATE-00438",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.62829069"
+        },
+        {
+          "rateId": "RATE-00439",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28657776"
+        },
+        {
+          "rateId": "RATE-00440",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06970082"
+        },
+        {
+          "rateId": "RATE-00441",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.43644306"
+        }
+      ]
+    },
+    {
+      "minute": 49,
+      "rates": [
+        {
+          "rateId": "RATE-00442",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.20965362"
+        },
+        {
+          "rateId": "RATE-00443",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.08877164"
+        },
+        {
+          "rateId": "RATE-00444",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.36859654"
+        },
+        {
+          "rateId": "RATE-00445",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28147100"
+        },
+        {
+          "rateId": "RATE-00446",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.21762733"
+        },
+        {
+          "rateId": "RATE-00447",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.61775282"
+        },
+        {
+          "rateId": "RATE-00448",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29357319"
+        },
+        {
+          "rateId": "RATE-00449",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06816948"
+        },
+        {
+          "rateId": "RATE-00450",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45430215"
+        }
+      ]
+    },
+    {
+      "minute": 50,
+      "rates": [
+        {
+          "rateId": "RATE-00451",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.21487063"
+        },
+        {
+          "rateId": "RATE-00452",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.08878278"
+        },
+        {
+          "rateId": "RATE-00453",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.37129933"
+        },
+        {
+          "rateId": "RATE-00454",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28791666"
+        },
+        {
+          "rateId": "RATE-00455",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.21408284"
+        },
+        {
+          "rateId": "RATE-00456",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.62543311"
+        },
+        {
+          "rateId": "RATE-00457",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28813918"
+        },
+        {
+          "rateId": "RATE-00458",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.07619855"
+        },
+        {
+          "rateId": "RATE-00459",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.44309909"
+        }
+      ]
+    },
+    {
+      "minute": 51,
+      "rates": [
+        {
+          "rateId": "RATE-00460",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.20346614"
+        },
+        {
+          "rateId": "RATE-00461",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.09373035"
+        },
+        {
+          "rateId": "RATE-00462",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.36045022"
+        },
+        {
+          "rateId": "RATE-00463",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27397353"
+        },
+        {
+          "rateId": "RATE-00464",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.20577108"
+        },
+        {
+          "rateId": "RATE-00465",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.62530809"
+        },
+        {
+          "rateId": "RATE-00466",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.30421396"
+        },
+        {
+          "rateId": "RATE-00467",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.07900252"
+        },
+        {
+          "rateId": "RATE-00468",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45429460"
+        }
+      ]
+    },
+    {
+      "minute": 52,
+      "rates": [
+        {
+          "rateId": "RATE-00469",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.19566777"
+        },
+        {
+          "rateId": "RATE-00470",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.09198504"
+        },
+        {
+          "rateId": "RATE-00471",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.36364889"
+        },
+        {
+          "rateId": "RATE-00472",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27781932"
+        },
+        {
+          "rateId": "RATE-00473",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.21416600"
+        },
+        {
+          "rateId": "RATE-00474",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.61951786"
+        },
+        {
+          "rateId": "RATE-00475",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.29360477"
+        },
+        {
+          "rateId": "RATE-00476",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06572504"
+        },
+        {
+          "rateId": "RATE-00477",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.46337899"
+        }
+      ]
+    },
+    {
+      "minute": 53,
+      "rates": [
+        {
+          "rateId": "RATE-00478",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.18324199"
+        },
+        {
+          "rateId": "RATE-00479",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.09575104"
+        },
+        {
+          "rateId": "RATE-00480",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.36003206"
+        },
+        {
+          "rateId": "RATE-00481",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.26842766"
+        },
+        {
+          "rateId": "RATE-00482",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.20333067"
+        },
+        {
+          "rateId": "RATE-00483",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.61750259"
+        },
+        {
+          "rateId": "RATE-00484",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.30685409"
+        },
+        {
+          "rateId": "RATE-00485",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06954868"
+        },
+        {
+          "rateId": "RATE-00486",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.47373498"
+        }
+      ]
+    },
+    {
+      "minute": 54,
+      "rates": [
+        {
+          "rateId": "RATE-00487",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.17184768"
+        },
+        {
+          "rateId": "RATE-00488",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.09667250"
+        },
+        {
+          "rateId": "RATE-00489",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.35367139"
+        },
+        {
+          "rateId": "RATE-00490",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28763671"
+        },
+        {
+          "rateId": "RATE-00491",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.21106090"
+        },
+        {
+          "rateId": "RATE-00492",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.63110278"
+        },
+        {
+          "rateId": "RATE-00493",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28685351"
+        },
+        {
+          "rateId": "RATE-00494",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.07084356"
+        },
+        {
+          "rateId": "RATE-00495",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.46966743"
+        }
+      ]
+    },
+    {
+      "minute": 55,
+      "rates": [
+        {
+          "rateId": "RATE-00496",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.16833699"
+        },
+        {
+          "rateId": "RATE-00497",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.08307331"
+        },
+        {
+          "rateId": "RATE-00498",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.36853553"
+        },
+        {
+          "rateId": "RATE-00499",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27751468"
+        },
+        {
+          "rateId": "RATE-00500",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.21209664"
+        },
+        {
+          "rateId": "RATE-00501",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.61991748"
+        },
+        {
+          "rateId": "RATE-00502",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27175298"
+        },
+        {
+          "rateId": "RATE-00503",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06413240"
+        },
+        {
+          "rateId": "RATE-00504",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.45400802"
+        }
+      ]
+    },
+    {
+      "minute": 56,
+      "rates": [
+        {
+          "rateId": "RATE-00505",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.16206489"
+        },
+        {
+          "rateId": "RATE-00506",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.08344065"
+        },
+        {
+          "rateId": "RATE-00507",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.38605968"
+        },
+        {
+          "rateId": "RATE-00508",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.26065015"
+        },
+        {
+          "rateId": "RATE-00509",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.21270914"
+        },
+        {
+          "rateId": "RATE-00510",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.60316130"
+        },
+        {
+          "rateId": "RATE-00511",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.26771694"
+        },
+        {
+          "rateId": "RATE-00512",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06063237"
+        },
+        {
+          "rateId": "RATE-00513",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.46674094"
+        }
+      ]
+    },
+    {
+      "minute": 57,
+      "rates": [
+        {
+          "rateId": "RATE-00514",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.17271638"
+        },
+        {
+          "rateId": "RATE-00515",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.09434961"
+        },
+        {
+          "rateId": "RATE-00516",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.39272192"
+        },
+        {
+          "rateId": "RATE-00517",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27531365"
+        },
+        {
+          "rateId": "RATE-00518",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.20054693"
+        },
+        {
+          "rateId": "RATE-00519",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.61791435"
+        },
+        {
+          "rateId": "RATE-00520",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.25931694"
+        },
+        {
+          "rateId": "RATE-00521",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.07082862"
+        },
+        {
+          "rateId": "RATE-00522",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.48404570"
+        }
+      ]
+    },
+    {
+      "minute": 58,
+      "rates": [
+        {
+          "rateId": "RATE-00523",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.15926578"
+        },
+        {
+          "rateId": "RATE-00524",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.08988874"
+        },
+        {
+          "rateId": "RATE-00525",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.39314879"
+        },
+        {
+          "rateId": "RATE-00526",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.26151556"
+        },
+        {
+          "rateId": "RATE-00527",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.19836249"
+        },
+        {
+          "rateId": "RATE-00528",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.63498538"
+        },
+        {
+          "rateId": "RATE-00529",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27130998"
+        },
+        {
+          "rateId": "RATE-00530",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.07558271"
+        },
+        {
+          "rateId": "RATE-00531",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.49996969"
+        }
+      ]
+    },
+    {
+      "minute": 59,
+      "rates": [
+        {
+          "rateId": "RATE-00532",
+          "providerCode": "CITI",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.17060022"
+        },
+        {
+          "rateId": "RATE-00533",
+          "providerCode": "CITI",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.09279606"
+        },
+        {
+          "rateId": "RATE-00534",
+          "providerCode": "CITI",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.40583473"
+        },
+        {
+          "rateId": "RATE-00535",
+          "providerCode": "HSBC",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.27852480"
+        },
+        {
+          "rateId": "RATE-00536",
+          "providerCode": "HSBC",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.19012194"
+        },
+        {
+          "rateId": "RATE-00537",
+          "providerCode": "HSBC",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.63199531"
+        },
+        {
+          "rateId": "RATE-00538",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "EUR",
+          "destinationCurrency": "INR",
+          "exchangeRate": "104.28305788"
+        },
+        {
+          "rateId": "RATE-00539",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "SGD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "68.06750343"
+        },
+        {
+          "rateId": "RATE-00540",
+          "providerCode": "BARCLAYS",
+          "sourceCurrency": "USD",
+          "destinationCurrency": "INR",
+          "exchangeRate": "89.49889557"
+        }
+      ]
+    }
+  ]
+}
