@@ -97,6 +97,11 @@ tasks.withType<JavaCompile>().configureEach {
 
 tasks.test {
     useJUnitPlatform()
+    // Full causes in the CI log (the SQL error behind a failed migration, for example).
+    testLogging {
+        events("failed")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
     // Contract tests read the shared samples in contracts/samples.
     systemProperty("nexus.samples", rootProject.layout.projectDirectory.dir("contracts/samples").asFile.absolutePath)
 }
